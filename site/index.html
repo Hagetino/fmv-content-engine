@@ -81,7 +81,7 @@
 
 <h1>Making Max the deep-tech VC founders call first</h1>
 <p class="lede">Personal branding strategy for Dr. Maximilian Ochs, with a working content engine, an ecosystem network database and a loop that improves the engine every time it runs.</p>
-<p class="meta">Lukas Hager · First Momentum Ventures, Platform Associate case study, part 2 · 6 December 2026</p>
+<p class="meta">Lukas Hager · First Momentum Ventures, Platform Associate case study, part 2 · 6 December 2026 · <a href="https://github.com/Hagetino/fmv-content-engine">The code on GitHub</a></p>
 
 <h2>Why Max</h2>
 <p>Max has the sharpest niche on the team: a PhD in physics, and he invests in compute, energy, aerospace and techbio. Some of FMV's strongest public material is his. The Deep Tech Hardware Napkin got 653 reactions, the best FMV post I found.</p>
@@ -145,6 +145,30 @@
 <h3>What it costs Max</h3>
 <p>About 10 minutes a week to review drafts, 20 minutes every two weeks for the interview, and 20 minutes a day of comments. That last item is the one part nobody can do for him.</p>
 
+<h2>How we captured Max's voice</h2>
+<p>A ghostwriting engine is only as good as its model of the person. So before writing anything, I collected everything Max has published in his own name: two LinkedIn posts (the Skycore seed and the Fund II compute thesis), his comment replies, and his quotes in a Tech.eu interview about the Napkin. I left out FMV company posts that quote him, because those are written in the comms team's voice, not his.</p>
+<p>The engine analyses that corpus in two ways.</p>
+<table>
+  <tr><th>What we measured</th><th class="num">Max</th><th class="num">Engine draft before</th></tr>
+  <tr><td>"we / us / our" per 100 words</td><td class="num">2.2</td><td class="num">0.6</td></tr>
+  <tr><td>"I" per 100 words</td><td class="num">0.5</td><td class="num">1.1</td></tr>
+  <tr><td>Numbers and units per 100 words</td><td class="num">2.5</td><td class="num">2.3</td></tr>
+  <tr><td>Em-dashes per 100 words</td><td class="num">2.0</td><td class="num">0</td></tr>
+  <tr><td>Emoji per 100 words</td><td class="num">1.5</td><td class="num">0</td></tr>
+  <tr><td>Words per sentence</td><td class="num">14.5</td><td class="num">11.4</td></tr>
+</table>
+<p><strong>Style statistics</strong>, counted in plain code: sentence length, "I" versus "we", numbers, emoji, dashes and recurring phrases. These are facts about his writing, not an AI's impression of it. Every draft is checked against them.</p>
+<p><strong>Voice DNA</strong>: Claude reads the same corpus and names his rhetorical moves, each with a quote. Examples:</p>
+<ul>
+  <li><strong>He opens with conviction plus one emoji:</strong> "I'm very excited about this one ⚡"</li>
+  <li><strong>He names the bottleneck before the company</strong> and sums it up in a formula: "More voltage = even higher power."</li>
+  <li><strong>He gives hard units with a now-versus-later comparison in brackets:</strong> "1 MW per rack (vs. 30 to 120 kW today)"</li>
+  <li><strong>He credits co-investors first and lists FMV last:</strong> "…Mätch VC, and us, First Momentum Ventures"</li>
+  <li><strong>He names founders by first name, with how long they've worked on it:</strong> "Pere, Dennis, Thomas and Guifré, who have spent almost a decade…"</li>
+  <li><strong>He closes with an open door:</strong> "If you're building in: … Let's talk."</li>
+</ul>
+<p class="why"><strong>Why it matters:</strong> the measurement caught something taste would have missed. Max writes as "we", team-first. Meanwhile one of the loop's own lessons ("write line 1 in the first person") was pushing drafts towards "I". Measured voice now overrides AI-judge lessons, and Max's own edits override both.</p>
+
 <h2>The engine</h2>
 <p>Three parts, all built and run on 6 December: a content pipeline, a network database, and a loop that turns every run's mistakes into rules for the next one.</p>
 
@@ -197,12 +221,22 @@
   <p>We backed Skycore because today's power converters weren't built for these power levels. Pere, Dennis, Thomas and Guifré are proof that this can be built in Europe. But one team is not an ecosystem.</p>
   <p style="margin:0">If you're building the power electronics between the grid and the GPU, I want to meet you.</p>
 </div>
-<p class="why"><strong>Why it's worth showing:</strong> it applied lessons the loop wrote itself. Line 1 is in Max's first person, a European startup is the main example, and the post ends with an ask that brings in deal flow. The facts in it are as the engine sourced them and still need Max's review before posting.</p>
+<p class="why"><strong>Why it's worth showing:</strong> it applied lessons the loop wrote itself. A European startup is the main example, and the post ends with an ask that brings in deal flow. It also shows why the voice measurement was needed: this draft leans on "I" where Max writes "we", and has none of his em-dashes or emoji. The facts in it are as the engine sourced them and still need Max's review before posting.</p>
 
 <h3>Network database</h3>
 <p>This copies the master contact database I run at i5growth: one deduplicated list of thousands of investor contacts, a "LinkedIn Network" tag showing which teammate knows each person (built from each teammate's LinkedIn connections export), invite campaigns per teammate, and checks that stop duplicates before import.</p>
 <p>For FMV it holds the European deep-tech ecosystem: founders, scientist-founders, angels, co-investors, tech-transfer offices and accelerators, ecosystem builders, LPs and hardware talent. Each record shows who on the team already knows that person. Every week Max gets a queue of 100 people, each with a drafted note under 200 characters. Warm intros come first ("ask Sebastian for an intro"), then cold connects.</p>
 <p class="why"><strong>Why:</strong> it turns cold outreach into warm intros and stops two partners messaging the same founder. The network becomes an asset of the firm rather than one person's inbox. People send every request, because LinkedIn bans automating it.</p>
+
+<h3>Comment assist, with automation as an option</h3>
+<p>Twenty minutes of comments a day is the habit with the most effect on reach, and the easiest one to drop. The engine turns it into a 5-minute job. Max pastes the posts he wants to answer, or a working student collects them from the network watchlist. For each one the engine drafts three options in his measured voice: one adds a fact, one asks the founder a question, one gives credit with substance. It also says when to skip a post because commenting would look self-serving.</p>
+<table>
+  <tr><th>Mode</th><th>What happens</th><th>Status</th></tr>
+  <tr><td>Draft</td><td>3 options per post; Max picks, edits and posts</td><td>Built and tested</td></tr>
+  <tr><td>Prefill</td><td>The browser opens the post in Max's own session and types the chosen comment; Max reads it and clicks Post</td><td>Option, about a day to build</td></tr>
+  <tr><td>Full auto</td><td>Posts with no one reviewing</td><td>Not built on purpose</td></tr>
+</table>
+<p class="why"><strong>Why not full auto:</strong> LinkedIn's User Agreement bans bots and automated activity, so it puts Max's account at risk. And one off-tone comment on a founder's funding post costs more trust than a hundred good ones earn. It stays available as a conscious team decision, not a default.</p>
 
 <h2>Sample draft in Max's voice</h2>
 <div class="post">
@@ -219,6 +253,7 @@
 
 <h2>Tools used</h2>
 <ul>
+  <li><strong>All code and outputs:</strong> <a href="https://github.com/Hagetino/fmv-content-engine">github.com/Hagetino/fmv-content-engine</a>, with a README on how each part works and why.</li>
   <li><strong>Claude Code (Opus)</strong> as the agent: research, reading Max's public LinkedIn, the strategy and the build.</li>
   <li><strong>The engine:</strong> Python plus the Claude Code CLI, run weekly on a Mac mini with launchd. SQLite holds the network database, and whisper.cpp transcribes the interviews.</li>
   <li><strong>The network design</strong> comes from the contact database I built with Codex at i5growth.</li>
