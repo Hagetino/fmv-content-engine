@@ -4,3 +4,4 @@ review/
 interviews/
 analytics/
 *.log
+__pycache__/

@@ -1,0 +1,57 @@
+[
+ {
+  "pillar": 1,
+  "funnel": "TOFU",
+  "format": "data-curation",
+  "one_thing": "AI data centres are moving to 800 V DC power, and a group of named companies is now building that power chain from the grid to the rack.",
+  "type": "list",
+  "hook": "AI data centres are switching to 800 volts. Who's building it?",
+  "why_this_post": "This is a pillar 1 ecosystem map of the AI power bottleneck, the same story as Max's Skycore post. It explains the physics simply (higher voltage, lower current, less copper and less loss) and maps the players founders and angels will want to save: xPower (Series A from USI), Vertiv, Rittal, Bloom Energy and BorgWarner joining OCP. Max adds 3 takeaways, including where a European startup still has room. Check each company's claim at its source URL before using it, and add no market-size number unless the source article supports it.",
+  "source_ids": [
+   "e72ee0cd6652",
+   "129888a97dd9",
+   "d673aea3d3df",
+   "c9a4f6dcfbd3",
+   "aca63563cc61",
+   "985718828fe8"
+  ],
+  "source_urls": [
+   "https://news.google.com/rss/articles/CBMiogFBVV95cUxONTR4amM1MWFRZWxUWXdaQmZicDlsWS1zTjQ0U1ZIQ0p0Z3MtOEhNMGFIVTgwbmdzeUxKbDFxd2J4UzBIQzZRSDJCMThrWjNpaVR4emc4WjZJN1J2T01kUkQ2ajRVNlBKbTU1aTdmenljc2JZUngzV0laM0U0LUR2WkNPSUtQX2JyY2hTTW1fMUZLZzQwRmV4Y3FiMmFYUmMtOHc?oc=5",
+   "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNzA4UmJxUk12TENLWW9XeU4tLS1yTGN5aEFsbFppQktES0pxUWRKbXYtTThtVldUSUhoSHNDUTZFemVTZU9jV056bFJGNVluUldvdVRFNjZ2T0w5LTVCQ1BhV2FWaGY0cWNKN09qYm4wNkZZNVVzRFZ2WHRvMS0yR1BUT210dVVnNEpsS2JvUzdiMGN5Z1loZTIxRVJoSmVudjgyOW56dVZQekg3ZFJYSS1Iako0WExic1pOOU1R?oc=5",
+   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbzNhU3pOVVdCV19NVlVKNlpmblFLbzBSS2h5R2ZUbkhsSjl4ajE5VkU5WGNhUnRFeFl1elpVcjJaMFNtOE11SElWSDRYUkQ2OXdnRF9aN1hKUFBDRHZOQVlJa2lrcUZfR1RqT1dpY1JfWTlmb3doVV9ENmlWYWJvcE5kTG5aVllVY3ZTM1A1X1NkQUplQXVnR1daZXNNQTIyMHRqeVN4WGRJaDV6M09jN2dJbnM5WmpzcS1V?oc=5",
+   "https://news.google.com/rss/articles/CBMivwJBVV95cUxQdndGU1BvUHZxM1NnMHFyd3BXcmJOdVZIZ3FIUlpneGhHdjZkX0xoZTQ5Wk1HWGF5d0Vqdm1tMzJrZE5vakZvUHlobVhtZUJleHNRc0RVdEpVYTRCNElxaDBSN1hHWndOcUhNNU1UVVZ2UmFZX0tlT205SGl3d04tT2dXd1ZLS2ljMXpZalZidTdtR2pTbl9lR2NieUsxbmFoMmV1WjZkWnFWWHFsU2ZPNXVtYlh2UFpvQ1Zwb1FVWGl6TWxYN3FUNlJDZE9lT0lkbHY5TnZIMGEwUENhTTdtbkViVHgxb0FHbnNZYU02V21LTkR4TVBaaTJnOE82RjdHT1ZSUU1qcWxUTFZNMVdJWDJIdUpvTWxsQlhhdVFmbkhfSXpja1lBUndfby1yVGNJWmJEdzJDUUY3Y2c2SnVV?oc=5",
+   "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNVU14ODhQOERPNmZ4dTVtTHRuT0Q4OW55bW5jcjVzWmRmUnptRmZXVnFXLU4xZVlaUTNjMzB5Ry1GOFN3RDFTSXBvcnJ6aGlWSFlIUUxJUUVVMTRnSDdISXJjcWNsOWJwWkxhT2ZFOVZucDd2YWZscnJlVWptQ2ZqVWk4WTZDSHRYcXJoTFUwVU4wYW9kU3FfZnYyckNRZEpiM1E4QU5MSUo4cXQxOFVOM1k2LV9XamlPazlWMWxfQWtuZldEaGdkdE9MV09sNW1HZVBNd245ZXlKV2dzcWRyczVOd2xlSFNMLWxSR0ZLTk9PbVk?oc=5",
+   "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNWZJbkZ3NGRYZkdndlZGaUJ0WV9XaFBiTmd5alFENlVpVHM0cXhuLWRueWZndHVXYTdzVVdHcFp2RWhWelZSRTB1SjdVS3JIZnl3dmFLVlRpV3JhcjNxc1Zfb0VDWHM2ajZqY2dmQzdrX0ZfbHV0U0gtV0pEYjJBN3pfS2l5YV81cmtQa243SWZiV0dDMk05c2F1RFJNYmpXU1hUYQ?oc=5"
+  ]
+ },
+ {
+  "pillar": 2,
+  "funnel": "MOFU",
+  "format": "text+image",
+  "one_thing": "In deep tech, startups led by very technical CEOs raise larger rounds, so scientist-founders don't need to hire a business CEO before they raise.",
+  "type": "take",
+  "hook": "The more technical the CEO, the bigger the deep-tech round.",
+  "why_this_post": "This is the core lab-to-pre-seed question every spinout team asks: does the PhD stay CEO? A published research finding answers it, which builds trust with scientist-founders, TTOs and university founder clubs. Use only the findings and numbers in the TechCrunch article, and credit the researchers by name. If the study turns out to be FMV's own Napkin work, say so and turn it into a carousel.",
+  "source_ids": [
+   "16a099ea06dc"
+  ],
+  "source_urls": [
+   "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaUNPbjg1M3R5SHJINENpY3FqeTNMRnplLVVmbU4yX25aMGZtN2c5NGZ0a3V3cnd6Z3FZZWNnLUZyZ3otS010SEJFeW15OXJERGZCRlBOVDBzVmNMdUFmU0hmbmNJTXQwOVp2TG5icGZlanEzMGFMOFg0N3c3TE1DTktvXzVxOFNBaHMwbUl4M0hkcFdWQVFldi0wMTY5NWE0Mm44dUJWV1NnaDYtMXJESE9pMWd2RUE?oc=5"
+  ]
+ },
+ {
+  "pillar": 1,
+  "funnel": "TOFU",
+  "format": "text+image",
+  "one_thing": "Munich's QuantumDiamonds raised \u20ac91M to scale semiconductor inspection that uses quantum sensing in diamond, which shows a European lab technology attacking a real chip-making bottleneck.",
+  "type": "story",
+  "hook": "Chips got too small to inspect. QuantumDiamonds uses diamonds instead.",
+  "why_this_post": "This is a European deep-tech startup on the chip inspection bottleneck named in the pillar, and it suits Max's voice: one physical mechanism (sensing a chip's magnetic fields through defects in diamond), explained simply, then the company as the answer. Name the founders and lead investors from the EU-Startups article. The item came from the FMV portfolio search, but nothing in the item confirms that FMV is an investor. Check that first: if FMV is in, make this a pillar 3 BOFU memo-style post. Otherwise keep it pillar 1.",
+  "source_ids": [
+   "a8c1b4572dc9"
+  ],
+  "source_urls": [
+   "https://news.google.com/rss/articles/CBMi2gFBVV95cUxONXlreGhzcVNOS2Iwa2VKM3Zybm83MGFHcUM3STRuMDlQTFZkbnlFRkpSb2NXblBSUTE2c0dtVDhkNGhrRnE3a3lqMHM3MXE0MHd2TEhQN3NRY0RVdDM0d2tGcC1mdUJ4RlYwNklXWGJYVTc0ZGJ6azN1dUNiR00wQjUtbVg2TXFwRV9QOHBELTZ0ancwVTRoTTBuZnlHTmttQ2hicjd5bEoyM1hhQnM4OG5sWjA5cG1IZW1vMlB2S0Jkc2pCV3hHVlBFMzFRdUszMHZIaUxMenF1dw?oc=5"
+  ]
+ }
+]
