@@ -13,4 +13,6 @@ Rules:
 - Only what the person said or clearly implied. Nothing about health, family, religion, politics or other sensitive topics, even if mentioned: skip it.
 - Use the message date as the signal date. If nothing career-relevant happened, return empty signals and "no_change".
 - Never overwrite: each signal is a new dated row. The score decays old ones.
+- Gender is not in the data. Never write he, she, him, her, his or hers in any field: use the name or "they".
+- If the person is in a process with another company (in_process_elsewhere), availability is "in_conversation", not "open".
 - "Not right now, maybe next year" = said_not_looking + available_from next year.

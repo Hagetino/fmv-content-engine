@@ -1,1 +1,50 @@
-{"people":[{"match":"p_812","name":"Anna Keller","company":"Stealth startup (robotic welding, name not given)","title":"CTO","facts":["Left Helion Robotics about two months before 2026-12-04 (around early October 2026)","Now CTO at a stealth startup doing robotic welding","Startup team is about six people"],"expertise":["robotics","robotic welding","engineering leadership","Fraunhofer IPA network"],"asks":["Senior perception engineer, ideally with factory experience","Intros to people who fit that profile"],"offers":["Open to giving a talk at the FMV deep tech dinner in January 2027","Knows the Fraunhofer IPA community very well"],"signals":[{"type":"team_change","evidence":"Left Helion, now CTO at stealth robotic welding startup"},{"type":"asked_about_role","evidence":"Hiring a senior perception engineer, asked for intros"}],"relationship":{"strength_change":"up","how_we_know":"Coffee with Jonas on 2026-12-04; previously VP Engineering at Helion Robotics."},"private_notes":["Off the record: Helion's next funding round reportedly going poorly. Not to be shared."]}],"follow_ups":[{"owner":"sender","what":"Send Anna Keller an intro to Tobias Rehn (perception engineer, Kestrel Mobile Robots) for the senior perception engineer role","due":"2026-12-07","for":"Anna Keller"},{"owner":"sender","what":"Check in with Anna Keller on whether the startup has raised funding","due":"2026-12-18","for":"Anna Keller"}],"research_requests":["What is the name of Anna Keller's stealth robotic welding startup?","Exact month Anna Keller left Helion Robotics and started as CTO","Is the January deep tech dinner talk by Anna Keller confirmed, and on which date?"],"confirm_message":"Anna Keller: left Helion about 2 months ago, now CTO at a stealth robotic-welding startup (~6 people). Wants a senior perception engineer with factory experience.\nOffers: a talk at the January deep tech dinner; strong Fraunhofer IPA network.\nTo do: send Anna Tobias Rehn on Mon 2026-12-07; check in about the raise on 2026-12-18.\nSave? ✓ / edit"}
+```json
+{
+  "people": [
+    {
+      "match": "p_812",
+      "name": "Anna Keller",
+      "company": "Stealth startup (robotic welding, name not given)",
+      "title": "CTO",
+      "facts": [
+        "Left Helion Robotics about two months before 2026-12-04 (around early Oct 2026)",
+        "As of 2026-12-04: CTO at a stealth startup doing robotic welding",
+        "Startup team size is about 6 people (2026-12-04)",
+        "Previously VP Engineering at Helion Robotics"
+      ],
+      "expertise": [
+        "robotics",
+        "robotic welding",
+        "engineering leadership",
+        "Fraunhofer IPA network"
+      ],
+      "asks": [
+        "Hire: senior perception engineer, ideally with factory experience",
+        "Intros to candidates for the perception engineer role"
+      ],
+      "offers": [
+        "Open to giving a talk at the FMV deep tech dinner in January 2027",
+        "Knows the Fraunhofer IPA community well and can connect others to it"
+      ],
+      "signals": [
+        {"type": "team_change", "evidence": "Left Helion two months ago, now CTO at stealth startup"},
+        {"type": "hiring", "evidence": "Looking for senior perception engineer, asked who we know"}
+      ],
+      "relationship": {
+        "strength_change": "same",
+        "how_we_know": "Coffee with Jonas on 2026-12-04; former VP Engineering at Helion Robotics"
+      },
+      "private_notes": []
+    }
+  ],
+  "follow_ups": [
+    {"owner": "sender", "what": "Send Anna Keller an intro to Tobias Rehn (perception engineer, Kestrel Mobile Robots)", "due": "2026-12-07", "for": "Anna Keller"},
+    {"owner": "sender", "what": "Check in with Anna Keller on whether the startup has raised", "due": "2026-12-18", "for": "Anna Keller"}
+  ],
+  "research_requests": [
+    "What is the name of the stealth robotic-welding startup Anna Keller is CTO of?",
+    "Which month exactly did Anna Keller leave Helion Robotics?"
+  ],
+  "confirm_message": "Anna Keller: left Helion ~Oct, now CTO at stealth robotic-welding startup (~6 people). Wants a senior perception engineer; offers a January dinner talk.\nFollow-ups: intro Tobias Rehn to Anna by Mon 2026-12-07; ask about their raise 2026-12-18.\nLeft out 1 confidential remark. Open: startup name.\nSave? ✓ / edit"
+}
+```

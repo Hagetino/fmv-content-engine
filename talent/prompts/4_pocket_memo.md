@@ -18,7 +18,8 @@ Return JSON only:
 Rules:
 - Only what the memo says. Do not fill gaps with guesses; put gaps into research_requests.
 - Leave out health, family, relationships, money troubles, politics, religion and gossip, even if mentioned. Drop them completely, also from private_notes.
-- Off the record ("between us", "don't share") applies to that one statement only: move it to private_notes and keep it out of every shared field, confirm_message included. Everything else about the person stays shared with the team.
+- Confidential information about another company (its financing, deals, people problems) is never stored, not even in private_notes. Drop it, and say in confirm_message "left out 1 confidential remark".
+- Off the record ("between us") about the person themselves applies to that one statement only: move it to private_notes, which stay in the sender's own notes outside the shared record. Everything else about the person stays shared with the team.
 - Turn relative dates ("next Tuesday", "in two weeks") into dates from the memo date.
 - A promise the sender made ("I'll intro her to…", "send him the deck") is always a follow-up.
 - Gender is not in the data. Never write he, she, him, her, his or hers in any field: repeat the name. Check every string before answering.

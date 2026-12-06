@@ -217,7 +217,7 @@ HOW = f"""
 <div class="scores">
 <div><div class="k">Part 1</div><div class="v">40 → 48 <small class="note">/ 60</small></div><p>Character counts fixed, below-the-bar picks explained, owners named for warm asks</p></div>
 <div><div class="k">Part 2</div><div class="v">40 → 49 <small class="note">/ 60</small></div><p>Unsourced claims removed, triggers, owners and Max's time added</p></div>
-<div><div class="k">Part 3</div><div class="v">41 → 49 <small class="note">/ 60</small></div><p>Cut to one page, invented numbers removed, "not looking" rule made explicit</p></div>
+<div><div class="k">Part 3</div><div class="v">36 → 44 <small class="note">/ 60</small></div><p>Rewritten around four loops, then graded by a stricter reviewer: consent before names, privacy rules tested in code, assumptions marked</p></div>
 </div>
 
 <div class="prose"><h2>See the work on GitHub</h2>
@@ -271,7 +271,7 @@ PAGE = f"""<!DOCTYPE html>
 <p class="sub">Role B · Telura · Munich</p>
 <div class="card" style="margin:0 0 36px"><h3>A note before the list</h3>
 <p>From my experience, deep-tech talent is very hard to find on LinkedIn, and not much easier through other external sources. The people who can build a drilling system rarely keep an up-to-date profile, and they don't answer cold InMails. In practice I'd expect most of these hires to come through close networks: the team's and portfolio founders' contacts, labs and institutes, conferences, and warm intros. The systems in the later parts of this case are built for exactly that. The network database in Part 2 shows who on the team knows whom, and the talent pool in Part 3 keeps track of who is open to a move.</p>
-<p style="margin:0">This challenge forced me to start cold, so below is how I'd source without a network, from several parts of the internet, not just LinkedIn or Sales Navigator. I started from what the founder's benchmarks actually built, then worked outward through patents and their co-inventors, technical papers (SPE), company teams and product histories, and research institutes. LinkedIn came last, only to confirm current roles and find warm paths.</p></div>
+<p style="margin:0">This challenge forced me to start cold, so below is how I'd source without a network, from several parts of the internet, not just LinkedIn or Sales Navigator. LinkedIn was one wide source among several. Next to filtered LinkedIn searches I worked outward from what the founder's benchmarks actually built: patents and their co-inventors, technical papers (SPE), company teams and product histories, research institutes and conference speakers. The strongest hits came from the benchmarks' patents and teams, not from LinkedIn headlines.</p></div>
 <div class="prose">{P['hiring']}</div>
 <div class="prose"><h2>The 10 profiles for the founder</h2><p class="note">Score 0 to 100, bar at 70. Click a row for details.</p></div>
 <div class="shortlist">{cands()}</div>
