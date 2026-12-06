@@ -119,6 +119,8 @@ PART2 = f"""
 <p class="sub">Dr. Maximilian Ochs · strategy, a working engine and a voice measured from his own writing · <a href="branding.html">Full deep dive</a></p>
 <div class="prose">
 <h2>Why Max</h2>
+<p class="note"><strong>Sorry for calling him Max.</strong> "Deep Tech Max" is simply the better brand, and it's the profile I'm building for him. His own LinkedIn already goes by max-ochs.</p>
+
 <p>Max has the sharpest niche on the team: semiconductors and compute, aerospace and techbio, backed by a physics PhD. He co-led First Momentum's first in-house company creation, and his Deep Tech Hardware Napkin got 653 reactions, the best FMV post we found. Yet he has about 3,500 followers, against roughly 10,000 to 12,000 for the founding partners, and most of his own posts are a year old. With the same expertise and a third of the reach, an hour of work gains the most here.</p>
 
 </div>
@@ -170,10 +172,11 @@ PART2 = f"""
 <p>The improvement loop ran three times on 6 December. The best drafts scored 7.1 to 7.3 out of 10. First drafts didn't improve yet (6.95 → 6.50 → 6.39): three posts per run is noise, and run 3 used a stricter judge. The next step is a fixed set of 10 test ideas and a frozen judge. <a href="branding.html#the-engine">Details and the unedited outputs</a>.</p>
 
 <h2>Round announcements, amplified on purpose</h2>
-<p>Funding rounds don't go viral by chance. The companies that get millions of views line up their supporters first. FMV can run this as a launch kit for every portfolio round:</p>
+<p>Funding rounds don't go viral by chance. The companies that get millions of views line up their supporters first. There should be a real launch strategy for every round, company launch and product launch, scheduled ahead of time. FMV can run it as a launch kit:</p>
 <ul>
-<li><strong>Before:</strong> a 20-second film in LinkedIn's 4:5 format, the post text, and supporters sorted into tiers from Attio. Partners and co-investors write their own posts, portfolio founders quote-post, and the wider network reposts.</li>
-<li><strong>On the day:</strong> the founder posts first from their personal account, FMV engages within minutes, and Max posts his "why we invested" the same day.</li>
+<li><strong>Plan it like a launch, weeks ahead.</strong> Every round, company launch or product launch gets a launch plan 3 to 4 weeks out: the date (no clash with other portfolio news), the film and post texts, and the press embargo. <span class="why">The first hours decide how far a post travels, and they can't be organised on the morning itself.</span></li>
+<li><strong>Calendar invites for everyone involved.</strong> Founders, FMV partners, co-investors and selected portfolio founders get a calendar invite for the launch slot, with their own draft post, the link to repost and a time window. Partners and co-investors post their own take, portfolio founders quote-post, and the wider network reposts. <span class="why">Coordinated, not copy-paste: each person posts in their own words, at the same time.</span></li>
+<li><strong>A launch week, not a launch post.</strong> Day 1 the founder announces and everyone engages in the first hour. Over the following days, Max's "why we invested", co-investor posts, a team or hiring post and the press pick-up keep it in the feed. <span class="why">For that week the whole ecosystem talks about the company, because everyone sees it from several people they follow.</span></li>
 <li><strong>Rule:</strong> only real people who were asked. No paid pods, no bots.</li>
 </ul>
 </div>
