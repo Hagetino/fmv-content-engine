@@ -43,7 +43,7 @@ def extract_json(text: str):
 
 
 def ctx() -> str:
-    return (CFG / "strategy.md").read_text() + "\n\n" + (CFG / "voice.md").read_text()
+    return "\n\n".join((CFG / f).read_text() for f in ("strategy.md", "voice.md", "lessons.md") if (CFG / f).exists())
 
 
 # 1. research ---------------------------------------------------------------
