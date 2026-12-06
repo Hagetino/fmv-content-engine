@@ -154,3 +154,14 @@ section{padding-top:90px}
 .page main{background:var(--bg);border-left:1px solid var(--ink);border-right:1px solid var(--ink);width:calc(var(--col)*.75 + 1px);max-width:none;padding-right:calc(var(--col)*.75 - 820px - 28px)}
 @media(max-width:1000px){.wrap,.page main{width:auto;margin-left:0;padding:0 22px 40px;border-right:1px solid var(--ink)}.wrap>.sechead:first-child{margin-left:-23px}}
 .splitnote{background:var(--bg);display:inline-block;padding:4px 0}
+/* funnel */
+.funnel{display:flex;flex-direction:column;align-items:center;margin:22px 0 8px}
+.fstage{background:#fff;border:1px solid var(--ink);padding:20px 24px;margin-top:-1px}
+.fstage.f1{width:100%}.fstage.f2{width:88%}.fstage.f3{width:76%;background:var(--ink);color:#fff}
+.fstage.f3 strong{color:#fff}.fstage.f3 .fm{color:#bdbdbd}
+.fhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.fhead b{font-family:var(--display);text-transform:uppercase;font-size:20px}
+.fhead span{font-family:var(--display);text-transform:uppercase;font-size:12px;color:var(--purple)}
+.f3 .fhead span{color:#c9a6ff}
+.fstage p{margin:0 0 8px;font-size:15px}.fstage .fm{color:var(--grey);font-size:13.5px;margin:0}
+@media(max-width:700px){.fstage.f2,.fstage.f3{width:100%}}

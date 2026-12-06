@@ -42,3 +42,10 @@ never physics for its own sake. Physics is the lens, the startup ecosystem is th
 20 min of comments a day on posts from founders, spinouts, co-investors and ecosystem builders.
 ~100 targeted connection requests a week from the network database (network.py), warmest first.
 Ecosystem moments: post around Slush, Bits & Pretzels, Hello Tomorrow, SPRIND challenges, Napkin release.
+
+## Team voices and funnel (added 6 Dec, from a B2B "team as media" playbook)
+- One sub-audience per voice: Max → scientist-founders, PhDs, spinouts, TTOs (semis/compute, aerospace, techbio). Partners → LPs, co-investors, ecosystem. Other investors → founders in their sectors. Platform → engineers/operators (talent pool). Portfolio founders → their customers on round days.
+- One shared target list in Attio; each voice connects with their counterpart at the same company.
+- Funnel per voice: Attract = pillar 1 (40%), Nurture = pillar 2 (40%) + daily comments, Convert = pillar 3 (20%) with an explicit "DMs open" ask.
+- Biweekly 20-minute intake interview per voice → drafts → the person edits their own.
+- Weekly Slack leaderboard: impressions, profile visits, % follower growth, plus inbound pitches and warm intros per voice.

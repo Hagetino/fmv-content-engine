@@ -110,6 +110,7 @@ footer{margin-top:110px;padding-top:20px;border-top:1px solid var(--line);color:
 def cands():
     return "\n".join(P["cands"])
 
+FUNNEL = (HERE / "funnel_section.html").read_text()
 PART2 = f"""
 <section id="branding">
 <h2>Growth: personal branding</h2>
@@ -127,6 +128,7 @@ PART2 = f"""
 <div class="card"><h3>From lab to pre-seed</h3><div class="share">Trust · 40%</div><p>Napkin benchmarks, talking to FMV before incorporating, public money (SPRIND, EXIST, EIC), first customers, lessons from building a company in-house.</p><p class="aud">For PhDs, spinout teams, tech-transfer offices and accelerators. It's where FMV itself comes from: campus entrepreneurship.</p></div>
 <div class="card"><h3>Inside the pre-seed bet</h3><div class="share">Proof · 20%</div><p>Why-we-invested memos, portfolio rounds and jobs, the Fund II thesis "from chip to compiler", credit to co-investors.</p><p class="aud">For co-investors, LPs, talent and founders deciding whom to pitch.</p></div>
 </div>
+{FUNNEL}
 <div class="prose">
 <h2>Content strategy</h2>
 <ul>
