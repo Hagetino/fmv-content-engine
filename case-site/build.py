@@ -281,7 +281,7 @@ PAGE = f"""<!DOCTYPE html>
 <section id="talent">
 <h2>AI tools and workflows: talent pool</h2>
 <p class="sub">A pocket CRM for every team member, and four loops that keep the network current, searchable and useful to founders</p>
-<figure><video src="media/talent-pool.mp4" controls playsinline preload="metadata"></video><figcaption>58-second walkthrough of the talent pool concept, made in code for this case.</figcaption></figure>
+<figure><video src="media/talent-pool.mp4" controls playsinline preload="metadata"></video><figcaption>62-second walkthrough of the pocket CRM and the four loops, made in code for this case with demo data. <a href="media/talent-loops.html" target="_blank" rel="noopener">Watch it as a live HTML animation</a>.</figcaption></figure>
 <div class="btns"><a class="btn" href="prototype.html">Open the working prototype</a></div>
 <p class="note" style="margin-top:-6px">Search in plain language over a mock pool of 40 fictional people, the openness signals, and the weekly founder update.</p>
 {TALENT}

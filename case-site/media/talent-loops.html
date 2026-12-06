@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FMV talent pool: four loops around one record</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#f1f1f1;overflow:hidden}
+#wrap{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#f1f1f1}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#f1f1f1;color:#000;font:400 30px/1.35 Inter,Arial,sans-serif}
+.m{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.02em}
+.box{position:absolute;border:1px solid #000;background:#fff;box-sizing:border-box;padding:22px 26px}
+.blk{position:absolute;background:#000;color:#fff;box-sizing:border-box;padding:22px 26px}
+.tag{display:inline-block;background:#000;color:#fff;font:700 18px 'Space Mono',monospace;text-transform:uppercase;padding:5px 10px;margin:0 8px 8px 0}
+.tag.o{background:#fff;color:#000;border:1px solid #000}
+.p{color:#731fc5}
+.hdr{position:absolute;left:80px;top:60px;font:700 22px 'Space Mono',monospace;text-transform:uppercase}
+.big{position:absolute;left:80px;top:110px;font:600 72px/1.05 Inter,sans-serif;letter-spacing:-.02em}
+.demo{position:absolute;right:60px;bottom:40px;font:400 16px 'Space Mono',monospace;text-transform:uppercase;color:#555}
+.row{font:400 24px 'Space Mono',monospace;border-top:1px solid #000;padding:12px 0;display:flex;gap:24px}
+.row b{font-weight:700;min-width:300px}
+svg{position:absolute;left:0;top:0;overflow:visible}
+</style></head>
+<body><div id="wrap"><div id="stage"></div></div>
+<script>
+const DUR = 62;
+const T = [0, 6, 15, 23, 31, 39, 47, 55, 62];
+const st = document.getElementById('stage');
+const cl = x => Math.max(0, Math.min(1, x));
+const eo = x => { x = cl(x); return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+// snap-in style for an element that appears at time s (local)
+const A = (lt, s, d = .28) => { const a = eo((lt - s) / d); return `opacity:${a};transform:translateY(${(1 - a) * 18}px)`; };
+const on = (lt, s) => lt >= s;
+const typed = (txt, lt, s, cps = 40) => txt.slice(0, Math.max(0, Math.floor((lt - s) * cps)));
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const HDR = (n, t) => `<div class="hdr">${n ? `<span class="p">${n}</span> ` : ''}${t}</div>`;
+const DEMO = '<div class="demo">Demo data, fictional · FMV talent pool concept</div>';
+
+const S = [];
+// 0  problem
+S[0] = lt => {
+  const src = [['LinkedIn profiles', 'extension click'], ['Slack intros', 'Slack bot tag'], ['Campaign replies', 'campaign check'], ['Referrals', 'no path'], ['Inbound applications', ''], ['In-person meetings', '']];
+  let h = HDR('', 'Part 3 · Talent pool') + `<div class="big" style="${A(lt, .1)}">Six ways talent comes in.<br>Most of it leaks.</div>`;
+  src.forEach(([n, tag], i) => {
+    const s = .5 + i * .3, y = 380 + i * 100;
+    h += `<div class="box" style="left:80px;top:${y}px;width:520px;padding:16px 22px;${A(lt, s)}"><span class="m" style="font-size:22px">${n}</span></div>`;
+    if (i < 5) {
+      const w = eo((lt - s - .2) / .4) * 560;
+      h += `<div style="position:absolute;left:600px;top:${y + 32}px;width:${w}px;height:2px;background:#000"></div>`;
+    }
+    if (tag) h += `<div style="position:absolute;left:640px;top:${y + 8}px;${A(lt, 2.4 + i * .25)}"><span class="tag">Manual step: ${tag}</span></div>`;
+  });
+  h += `<div class="box" style="left:1160px;top:380px;width:600px;height:490px;${A(lt, 1.2)}"><div class="m" style="font-size:26px;font-weight:700">Talent pool</div><div style="font-size:24px;margin-top:12px;color:#555">Half-filled records, no dates, nobody owns them.</div></div>`;
+  h += `<div style="position:absolute;left:640px;top:${880}px;font:700 26px 'Space Mono',monospace;text-transform:uppercase;${A(lt, 3.8)}">☕ Meetings → <span class="p">nothing</span></div>`;
+  return h;
+};
+// 1  pocket CRM
+S[1] = lt => {
+  const msg = "Anna Keller: left Helion, now CTO at stealth robotic welding startup (~6 people).\nLooking for a senior perception engineer; open to a January dinner talk; knows Fraunhofer IPA well.\nFollow-ups: intro Tobias Rehn on 2026-12-07; check in on funding on 2026-12-18.\nLeft out 1 confidential remark. Save? ✓ / edit";
+  let h = HDR('Pilot', 'Pocket CRM · in-person meetings') + `<div class="big" style="${A(lt, .1)}">After every coffee,<br>a 30-second voice memo.</div>`;
+  const cal = cl(1 - (lt - 1.6) / .3);
+  h += `<div class="box" style="left:80px;top:420px;width:620px;${A(lt, .4)};opacity:${Math.min(eo((lt - .4) / .3), .35 + .65 * cal)}"><div class="m" style="font-size:18px;color:#555">Calendar</div><div style="font-size:32px;font-weight:600;margin-top:6px">Coffee with Anna Keller</div><div class="m" style="font-size:22px">15:00 – 15:45 · ${lt > 1.6 ? 'ended' : 'now'}</div></div>`;
+  h += `<div class="blk" style="left:80px;top:600px;width:620px;${A(lt, 1.8)}"><div style="font-size:30px">How was Anna? <b>Hold to talk</b></div></div>`;
+  // waveform
+  if (on(lt, 2.6)) {
+    let bars = ''; for (let i = 0; i < 46; i++) { const k = Math.abs(Math.sin(i * 1.7 + lt * 9) * Math.sin(i * .45 + lt * 3)); const live = lt < 4.6 ? 1 : .25; bars += `<div style="width:7px;margin-right:6px;background:${lt < 4.6 ? '#731fc5' : '#000'};height:${(12 + k * 80 * live)}px"></div>`; }
+    h += `<div style="position:absolute;left:80px;top:740px;height:100px;display:flex;align-items:center;${A(lt, 2.6)}">${bars}</div>`;
+    h += `<div class="m" style="position:absolute;left:80px;top:860px;font-size:18px;${A(lt, 2.6)}">● voice memo 0:${String(Math.min(28, Math.floor((lt - 2.6) * 14))).padStart(2, '0')}</div>`;
+  }
+  if (on(lt, 4.6)) {
+    const t = typed(msg, lt, 4.8, 110), ok = lt > 7.9;
+    h += `<div class="box" style="left:800px;top:420px;width:1040px;min-height:420px;${A(lt, 4.6)}"><div class="m" style="font-size:18px;color:#555">Bot · confirm before it saves to Attio</div><div style="white-space:pre-wrap;font-size:28px;margin-top:14px">${esc(t)}</div></div>`;
+    if (ok) h += `<div style="position:absolute;left:800px;top:870px;${A(lt, 7.9, .2)}"><span class="tag" style="background:#731fc5;font-size:24px;padding:10px 18px">✓ Saved to Anna Keller's record</span></div>`;
+  }
+  return h;
+};
+// 2  capture
+S[2] = lt => {
+  let h = HDR('01', 'Capture') + `<div class="big" style="${A(lt, .1)}">Every source lands in one record.</div>`;
+  const m = eo((lt - 1.4) / .5);
+  h += `<div class="box" style="left:${80 + m * 0}px;top:${360 + m * 70}px;width:620px;${A(lt, .4)};opacity:${1 - m * .9}"><div class="m" style="font-size:18px;color:#555">from LinkedIn</div><div style="font-size:30px;font-weight:600">Lena Marquardt</div></div>`;
+  h += `<div class="box" style="left:80px;top:${500 - m * 70}px;width:620px;${A(lt, .6)};opacity:${1 - m * .9}"><div class="m" style="font-size:18px;color:#555">from event list</div><div style="font-size:30px;font-weight:600">L. Marquardt</div></div>`;
+  if (on(lt, 1.9)) h += `<div class="blk" style="left:80px;top:420px;width:620px;${A(lt, 1.9, .15)}"><div class="m" style="font-size:18px;color:#bbb">2 duplicates merged</div><div style="font-size:32px;font-weight:600">Lena Marquardt</div></div>`;
+  const f = [['Title', 'Senior Computer Vision Engineer'], ['Employer', 'Halvor Automation'], ['Location', 'Munich'], ['Start date', '2022-03']];
+  let rows = ''; f.forEach(([k, v], i) => { rows += `<div class="row" style="${A(lt, 2.6 + i * .35)}"><b>${k}</b><span>${on(lt, 2.8 + i * .35) ? v : ''}</span></div>`; });
+  h += `<div class="box" style="left:820px;top:360px;width:1020px;${A(lt, 2.3)}"><div class="m" style="font-size:20px;font-weight:700;margin-bottom:10px">Attio talent profile</div>${rows}<div style="margin-top:20px">${[['Function', 'engineering'], ['Domain', 'industrial robotics'], ['Seniority', 'senior'], ['Stage fit', 'early']].map(([k, v], i) => `<span class="tag ${i ? 'o' : ''}" style="${A(lt, 4.6 + i * .3)}">${k}: ${v}</span>`).join('')}</div></div>`;
+  return h;
+};
+// 3  freshness
+S[3] = lt => {
+  let h = HDR('02', 'Freshness') + `<div class="big" style="${A(lt, .1)}">The weekly chat read keeps it current.</div>`;
+  const b = eo((lt - 1.8) / .4);
+  h += `<div class="box" style="left:80px;top:400px;width:700px;${A(lt, .4)};opacity:${1 - .5 * b}"><div class="m" style="font-size:18px;color:#555">Chat with Lena · 28 Nov</div><div style="font-size:30px;margin-top:10px">"3-month notice period, realistically March. Already talking to one other startup."</div></div>`;
+  const r = [['notice_period', '2026-11-28', '3 months'], ['available_from', '2027-03', ''], ['availability', 'in_conversation', ''], ['in_process_elsewhere', '2026-11-28', 'one other startup']];
+  let rows = ''; r.forEach(([k, v, n], i) => { rows += `<div class="row" style="${A(lt, 2.2 + i * .45)}"><b>${k}</b><span>${v}</span><span style="color:#555">${n}</span></div>`; });
+  h += `<div class="box" style="left:880px;top:400px;width:960px;${A(lt, 2)}"><div class="m" style="font-size:20px;font-weight:700;margin-bottom:10px">New dated facts</div>${rows}</div>`;
+  h += `<div style="position:absolute;left:880px;top:780px;${A(lt, 4.6)}"><span class="tag" style="font-size:24px;padding:10px 18px">Never overwrites · every fact keeps its date</span></div>`;
+  return h;
+};
+// 4  signals
+S[4] = lt => {
+  let h = HDR('03', 'Signals') + `<div class="big" style="${A(lt, .1)}">Openness builds from signals.<br>Old signals fade.</div>`;
+  const sig = [['said_open', '2025-06', 9, true], ['employer_change', '2026-11-13', 22], ['said_open', '2026-11-13', 18], ['notice_period', '2026-11-28', 14], ['monthly roles note · clicked', '2026-12-02', 8]];
+  let score = 0, rows = '';
+  sig.forEach(([k, d, w, old], i) => {
+    const s = .9 + i * .9, a = eo((lt - s) / .3);
+    const fade = old ? 1 - .7 * cl((lt - 2) / 2) : 1;
+    score += w * a * (old ? fade : 1);
+    rows += `<div class="row" style="${A(lt, s)};opacity:${a * fade}"><b>${k}</b><span>${d}</span><span class="p">+${old ? Math.round(w * fade) : w}</span>${old ? '<span style="color:#555">half-life</span>' : ''}</div>`;
+  });
+  h += `<div class="box" style="left:80px;top:420px;width:1080px;${A(lt, .6)}"><div class="m" style="font-size:20px;font-weight:700;margin-bottom:10px">Lena Marquardt · signals</div>${rows}</div>`;
+  const sc = Math.round(score);
+  h += `<div class="blk" style="left:1260px;top:420px;width:580px;height:360px;${A(lt, .6)}"><div class="m" style="font-size:20px">Openness score</div><div style="font:600 190px/1 Inter;margin-top:30px">${sc}</div><div style="height:10px;background:#333;margin-top:30px"><div style="height:10px;width:${sc}%;background:#731fc5"></div></div></div>`;
+  if (on(lt, 4.6)) h += `<div class="box" style="left:1260px;top:810px;width:580px;padding:14px 22px;${A(lt, 4.6)}"><span class="m" style="font-size:18px">✉ Monthly roles note → click = signal</span></div>`;
+  return h;
+};
+// 5  search
+S[5] = lt => {
+  const q = '@talent cv engineers, industrial robotics, early-stage, Munich';
+  const rb = 'I read this as computer vision, machine vision or perception engineers who have worked in industrial robotics. Early-stage fit and being in or willing to move to Munich rank people higher but don\'t exclude anyone.';
+  let h = HDR('', 'Search in Slack') + `<div class="box" style="left:80px;top:120px;width:1760px;padding:18px 26px;${A(lt, .1)}"><span class="m" style="font-size:28px">${esc(typed(q, lt, .3, 34))}${lt < 2.3 ? '▌' : ''}</span></div>`;
+  if (on(lt, 2.3)) h += `<div style="position:absolute;left:80px;top:230px;width:1760px;font-size:26px;color:#333;${A(lt, 2.3)}">${rb}</div>`;
+  const c = [['Lena Marquardt', 'Senior CV Engineer, Halvor Automation, Munich', '6D pose estimation, bin picking and ROS2, all in the brief', 'notice period discussed (1 week ago)', 'Jonas'],
+             ['Lars Becker', 'Founder (wound down), Visiontrack, Munich', 'Computer vision and quality inspection', 'said open to joining a team (2 weeks ago)', 'Clara'],
+             ['Wei Zhang', 'Robot Learning Engineer, Graspwise, London', 'Imitation learning and CV, open to relocating', 'said open (1 week ago)', 'Mira']];
+  c.forEach(([n, r, why, tm, wp], i) => {
+    h += `<div class="box" style="left:${80 + i * 595}px;top:420px;width:570px;height:520px;${A(lt, 3.6 + i * .35)}"><div class="m p" style="font-size:22px;font-weight:700">#${i + 1}</div><div style="font-size:32px;font-weight:600;margin-top:6px">${n}</div><div style="font-size:22px;color:#555">${r}</div><div class="row" style="flex-direction:column;gap:4px;margin-top:16px"><b>Why</b><span style="font-family:Inter;font-size:24px">${why}</span></div><div class="row" style="flex-direction:column;gap:4px"><b>Timing</b><span style="font-family:Inter;font-size:24px">${tm}</span></div><div class="row" style="flex-direction:column;gap:4px"><b>Warm path</b><span style="font-family:Inter;font-size:24px">${wp}</span></div></div>`;
+  });
+  return h;
+};
+// 6  founders
+S[6] = lt => {
+  let h = HDR('04', 'Founders · double opt-in') + `<div class="big" style="${A(lt, .1)}">Founders see profiles, not names.</div>`;
+  h += `<div class="box" style="left:80px;top:300px;width:900px;${A(lt, .4)}"><div class="m" style="font-size:18px;color:#555">Weekly update · to Svenja, Krallo Robotics</div>
+    <div style="font-size:26px;margin-top:12px"><b>1.</b> Senior CV engineer, bin picking + ROS2, Munich, movable within 3 months<br><b>2.</b> Founder (wound down), CV + quality inspection, Munich<br><b>3.</b> Robot learning engineer, London, open to relocating</div>
+    <div class="m" style="font-size:18px;margin-top:12px;color:#555">Timing #1: change at current employer</div></div>`;
+  h += `<div class="blk" style="left:80px;top:690px;width:300px;${A(lt, 1.9)}"><span class="m" style="font-size:20px">Svenja:</span> <b style="font-size:40px">1</b></div>`;
+  h += `<div class="box" style="left:1060px;top:300px;width:780px;${A(lt, 2.8)}"><div class="m" style="font-size:18px;color:#555">FMV → candidate #1</div><div style="font-size:28px;margin-top:8px">A robotics startup we back would like to meet you. Okay to share your name?</div></div>`;
+  h += `<div class="blk" style="left:1540px;top:520px;width:300px;${A(lt, 3.8)}"><b style="font-size:34px">Yes</b></div>`;
+  if (on(lt, 4.6)) h += `<div class="box" style="left:1060px;top:660px;width:780px;border:2px solid #731fc5;${A(lt, 4.6)}"><div class="m p" style="font-size:18px;font-weight:700">Only now: name shared, intro sent</div><div style="font-size:36px;font-weight:600">Lena Marquardt ↔ Svenja</div></div>`;
+  if (on(lt, 6)) {
+    const w = eo((lt - 6) / .8);
+    h += `<div style="position:absolute;left:${1060 - 560 * w}px;top:900px;width:${560 * w}px;height:3px;background:#731fc5"></div><div class="m p" style="position:absolute;left:520px;top:920px;font-size:20px;font-weight:700;${A(lt, 6.4)}">◀ founder rating 4/5 flows back to the profile</div>`;
+  }
+  return h;
+};
+// 7  flywheel
+S[7] = lt => {
+  const cx = 960, cy = 540, RX = 440, RY = 300;
+  let h = HDR('', 'Four loops, one record');
+  const nodes = [['01', 'Capture', 0, -1], ['02', 'Freshness', 1, 0], ['03', 'Signals', 0, 1], ['04', 'Founders', -1, 0]];
+  const ring = eo((lt - 1.6) / 2.2), circ = Math.PI * (3 * (RX + RY) - Math.sqrt((3 * RX + RY) * (RX + 3 * RY)));
+  h += `<svg width="1920" height="1080"><ellipse cx="${cx}" cy="${cy}" rx="${RX}" ry="${RY}" fill="none" stroke="#731fc5" stroke-width="4" stroke-dasharray="${circ}" stroke-dashoffset="${circ * (1 - ring)}"/></svg>`;
+  h += `<div class="blk" style="left:${cx - 210}px;top:${cy - 60}px;width:420px;height:120px;display:flex;align-items:center;justify-content:center;${A(lt, .2)}"><span class="m" style="font-size:26px;font-weight:700">Attio talent profile</span></div>`;
+  nodes.forEach(([n, t, dx, dy], i) => {
+    h += `<div class="box" style="left:${cx + dx * RX - 150}px;top:${cy + dy * RY - 45}px;width:300px;height:90px;display:flex;align-items:center;justify-content:center;gap:12px;${A(lt, .6 + i * .25)}"><span class="m p" style="font-size:22px;font-weight:700">${n}</span><span class="m" style="font-size:24px;font-weight:700">${t}</span></div>`;
+  });
+  h += `<div style="position:absolute;left:0;width:1920px;top:960px;text-align:center;font:600 46px Inter;${A(lt, 4)}">Capture. Freshness. Signals. Founders.</div>`;
+  return h;
+};
+
+function render(t) {
+  t = Math.max(0, Math.min(DUR - 1e-3, t));
+  let i = 0; while (i < T.length - 2 && t >= T[i + 1]) i++;
+  const lt = t - T[i];
+  // quick white wipe on each cut
+  st.innerHTML = S[i](lt) + DEMO + (lt < .12 && i ? `<div style="position:absolute;inset:0;background:#000;opacity:${1 - lt / .12}"></div>` : '');
+}
+window.render = render; window.DUR = DUR;
+window.ready = document.fonts.ready.then(() => Promise.all([document.fonts.load('700 20px "Space Mono"'), document.fonts.load('600 40px Inter'), document.fonts.load('400 30px Inter')]));
+const fit = () => { if (!location.search.includes('render=1')) st.style.transform = `scale(${document.getElementById('wrap').clientWidth / 1920})`; };
+addEventListener('resize', fit); fit();
+if (!location.search.includes('render=1')) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.ready.then(() => {
+    if (reduce) { render(DUR - .5); return; }
+    const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); }; loop();
+  });
+} else { document.getElementById('wrap').style.cssText = 'width:1920px;height:1080px'; }
+</script></body></html>

@@ -30,9 +30,7 @@
 <p>In my VC work most sourcing ran on LinkedIn: build a large list, then check relevance until only the strongest few are left. Candidates get pre-qualified through interactions with the VC team before a founder spends time. I kept that and added the benchmark graph on top.</p>
 <h2>How I read the founder feedback</h2>
 <p>The last batch was well and completions engineers; the founder wants someone who designs a drilling system and brings it to market. Lasater and McLoughlin ("to beat") build and sell drilling hardware. Paraschiv ("not quite") plans wells.</p>
-<p>Proof point: the founder writes "Steve McCloughlin"; the matching profile is Steve McLoughlin (extended-reach drilling, later CEO of Triton Renewable Solutions). A Stephen John McLoughlin co-invented Lasater's steering-tool patent US 6,808,027 (filed 2001), so the founder's two favourite benchmarks very likely built a product together. Nothing public links the inventor to the profile yet, so I'd confirm it with the founder.</p>
-<blockquote><p><strong>How I worked here.</strong> I didn't start from LinkedIn searches; I started from the founder's feedback. It said two things: what was wrong with the last batch (well engineers) and who the founder rates (Lasater and McLoughlin). So I treated those benchmarks as the spec: what did they actually build and sell?</p>
-<p>From there I went wide on purpose, then cut with explicit filters and a written score, so the founder can disagree with a number instead of a gut feeling. Claude Code research agents ran the lanes in parallel (LinkedIn searches, patents, papers, institutes, conferences). I read every profile that survived and chose the final ten. The founder's 1 to 3 ratings feed back into the weights, so the second batch is better than the first.</p></blockquote>
+<p>Proof point: Lasater and a Stephen John McLoughlin co-invented steering-tool patent US 6,808,027. Very likely the founder's Steve (spelled McCloughlin in the feedback), still to confirm.</p>
 <h2>Method: wide longlist, benchmark-out, then cut hard</h2>
 <ol>
 <li><strong>Read the benchmarks for what they built, not their titles.</strong></li>
@@ -52,7 +50,7 @@
 <p>All ten clear the bar now.</p>
 <p>Conflict check: German electro-impulse research comes from TU Dresden and Freiberg, likely Telura's roots, so I ask the founders before approaching anyone there.</p>
 <h2>Outreach: warm first, cold as backup</h2>
-<p>Each profile sits in Attio with score, evidence and warm path. A partner or mutual contact asks first, then double opt-in intro: Telura's founders ask their KIT, ETH and SPRIND contacts, and we ask Netecke and Manning once the founders agree. To find those paths we built a system for it: the network database from Part 2 (<a href="https://github.com/Hagetino/fmv-content-engine/blob/main/network.py">network.py</a>) imports the LinkedIn connections of FMV's partners and portfolio founders, checks who already knows each candidate, and suggests who should ask: a founder from the portfolio or a partner at the firm, whoever is closest. The founder rates profiles 1 to 3 in a weekly Slack thread. Cold only where no path exists, and I approve every message:</p>
+<p>Each profile sits in Attio with score, evidence and warm path. A partner or mutual contact asks first, then double opt-in intro: Telura's founders ask their KIT, ETH and SPRIND contacts, and we ask Netecke and Manning once the founders agree. The founder rates profiles 1 to 3 in a weekly Slack thread. Cold only where no path exists, and I approve every message:</p>
 <table>
 <thead>
 <tr>
@@ -79,19 +77,20 @@
 </tr>
 </tbody>
 </table>
-<p>The first note does not name the company. It says their profile stood out and that we have strong roles at fast-growing deep tech companies; Telura comes up once they reply. English or German: a system I built in my previous job predicts which language someone prefers with about 95% accuracy, so each person gets the right version. Counts are script-checked with Volker, Baker Hughes, Sven and Celle filled in; each leaves 20+ characters for longer names.</p>
-<p>Cold note (173):</p>
+<p>The first note says who we are, a deep tech VC, and that a portfolio company building a new drilling system is hiring. It does not name Telura; the name comes once they reply. English or German: a system I built in my previous job predicts which language someone prefers with about 95% accuracy, so each person gets the right version. Counts are script-checked with Volker, Baker Hughes, Sven and Celle filled in; each leaves 15+ characters for longer names.</p>
+<p>Cold note (185):</p>
 <blockquote>
-<p>Hi {first name}, your BHA work at {company} stood out to me. We have a few very interesting roles at fast-growing deep tech companies in energy and space. Open to a quick chat?</p>
+<p>Hi {first name}, I'm with First Momentum, a deep tech VC. One of our portfolio companies is building a new kind of drilling system, and your profile fits it really well. Open to a quick chat?</p>
 </blockquote>
-<p>German (176):</p>
+<p>German (173):</p>
 <blockquote>
-<p>Hallo {first name}, dein Profil ist mir aufgefallen, vor allem deine BHA-Arbeit bei {company}. Wir haben spannende Rollen in schnell wachsenden Deep-Tech-Firmen. Kurzer Austausch?</p>
+<p>Hallo {first name}, ich bin bei First Momentum, einem Deep-Tech-VC. Eines unserer Portfoliounternehmen baut ein neues Bohrsystem, und dein Profil passt richtig gut. Kurz sprechen?</p>
 </blockquote>
-<p>Warm, with a named contact (169):</p>
+<p>Warm, with a named contact (183):</p>
 <blockquote>
-<p>Hi {first name}, {contact} from {org} suggested I reach out. Your profile stood out to me, and we have a few very interesting roles at fast-growing deep tech companies. Quick chat?</p>
+<p>Hi {first name}, {contact} from {org} mentioned you. I'm with First Momentum, a deep tech VC, and one of our portfolio companies is building a new drilling system. Your profile fits. Quick chat?</p>
 </blockquote>
+<p><strong>Email as a second channel.</strong> Most of this pool barely uses LinkedIn. For them the system looks up a work email through the Apollo API (match by name and company domain), and a research agent reads the employer's website (product pages, press, team page) for one concrete hook. Claude drafts the email into Gmail drafts; a person checks and sends it. Nothing goes out automatically, and every email has an opt-out line.</p>
 <p>First-call screening question: "Which product did you design, what's the patent, and how many times did it run in the field?"</p>
 <h2>Tools used</h2>
 <p>Claude Code (Claude Opus) ran parallel research subagents on public sources: web, Google X-ray, Google Patents, SPE/OnePetro, company pages. I used my logged-in LinkedIn only to view profiles and verify URLs; nobody was contacted. I drafted messages with Claude. The final selection is mine.</p></div>
@@ -287,7 +286,7 @@
 
 <section id="talent"><div class="wrap">
 <div class="sechead"><h2>AI tools and workflows: talent pool</h2><p>A pocket CRM for every team member, and four loops that keep the network current, searchable and useful to founders</p></div>
-<figure><video src="media/talent-pool.mp4" controls playsinline preload="metadata"></video><figcaption>58-second walkthrough of the talent pool concept, made in code for this case.</figcaption></figure>
+<figure><video src="media/talent-pool.mp4" controls playsinline preload="metadata"></video><figcaption>62-second walkthrough of the pocket CRM and the four loops, made in code for this case with demo data. <a href="media/talent-loops.html" target="_blank" rel="noopener">Watch it as a live HTML animation</a>.</figcaption></figure>
 <div class="btns"><a class="btn" href="prototype.html">Open the working prototype</a></div>
 <p class="note" style="margin-top:-6px">Search in plain language over a mock pool of 40 fictional people, the openness signals, and the weekly founder update.</p>
 <style>
@@ -544,7 +543,7 @@ Lars is a weak match on the brief: nothing on bin picking, ROS2 or factory lines
 <tr><td>Enrichment provider (licensed sources)</td><td>Enrichment and job-change checks</td><td>Pay per row, re-checks by score band</td></tr>
 <tr><td>Speech-to-text</td><td>Memo transcription</td><td>German and English, with a data processing agreement</td></tr>
 </table>
-<p><strong>Owner:</strong> the Platform Associate. <strong>Running time:</strong> about 2–3 hours a week for the merge queue and approving founder updates. <strong>Running cost</strong> comes from four meters: enrichment rows, Claude usage, memo minutes and n8n hosting. I'd price them from current vendor lists in week 1 and cap enrichment by score band.</p>
+<p><strong>Owner:</strong> the Platform Associate. <strong>Running time:</strong> about 2–3 hours a week for the merge queue and approving founder updates. <strong>Claude cost, worked out from Anthropic's list price for Sonnet 5.5 ($2 in / $10 out per million tokens), at 3,000 profiles:</strong> weekly chat read of ~300 people with new messages (~$13 a month), search at ~200 queries reading ~30 profiles each (~$14), tagging, memos and founder updates (~$6). <strong>About $35 a month, so budget €50.</strong> The other costs are enrichment rows, speech-to-text minutes and n8n hosting. I'd price those from current vendor quotes in week 1 and cap enrichment by score band, since it is the biggest variable.</p>
 <p><strong>Rollout over one quarter, alongside the day job.</strong> Weeks 1–3: talent object, intake with dedupe, taxonomy, referral form. Weeks 4–6: weekly chat read, signals, score, monthly roles note. Weeks 7–9: @talent in Slack and founder updates with 3 pilot founders. Weeks 10–12: pocket CRM pilot with 2 team members, then a review of what to keep.</p>
 </div></details>
 
