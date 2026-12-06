@@ -49,3 +49,6 @@ Ecosystem moments: post around Slush, Bits & Pretzels, Hello Tomorrow, SPRIND ch
 - Funnel per voice: Attract = pillar 1 (40%), Nurture = pillar 2 (40%) + daily comments, Convert = pillar 3 (20%) with an explicit "DMs open" ask.
 - Biweekly 20-minute intake interview per voice → drafts → the person edits their own.
 - Weekly Slack leaderboard: impressions, profile visits, % follower growth, plus inbound pitches and warm intros per voice.
+
+## The main gap: volume, not quality (6 Dec)
+FMV's posts are high quality but rare (Max: last own post ~1 year ago). Systems to raise volume: biweekly 20-min interview → 4–6 drafts; repurpose memos, webinars, Napkin, blog; event triggers drop drafts in Slack; recurring formats; one-click approve; weekday team rota + leaderboard. Quality guard: voice check, fact-check, one point with a source, the person edits and posts.

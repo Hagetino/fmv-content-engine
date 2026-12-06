@@ -110,6 +110,7 @@ footer{margin-top:110px;padding-top:20px;border-top:1px solid var(--line);color:
 def cands():
     return "\n".join(P["cands"])
 
+GAP = (HERE / "gap_section.html").read_text()
 FUNNEL = (HERE / "funnel_section.html").read_text()
 PART2 = f"""
 <section id="branding">
@@ -119,6 +120,9 @@ PART2 = f"""
 <h2>Why Max</h2>
 <p>Max has the sharpest niche on the team: semiconductors and compute, aerospace and techbio, backed by a physics PhD. He co-led First Momentum's first in-house company creation, and his Deep Tech Hardware Napkin got 653 reactions, the best FMV post we found. Yet he has about 3,500 followers, against roughly 10,000 to 12,000 for the founding partners, and most of his own posts are a year old. With the same expertise and a third of the reach, an hour of work gains the most here.</p>
 
+</div>
+{GAP}
+<div class="prose">
 <h2>Positioning</h2>
 <p class="claim">The physicist who finds the bottleneck before the market does, and the European founders solving it.</p>
 <p class="why"><strong>Why:</strong> in the startup ecosystem, VCs stand out by how useful they are to founders before there is a deal. Physics is Max's lens, but startups and the people building them are always the subject. Every post names a startup, founder, round, programme or ecosystem player.</p>
