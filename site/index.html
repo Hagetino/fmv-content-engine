@@ -169,6 +169,19 @@
 </ul>
 <p class="why"><strong>Why it matters:</strong> the measurement caught something taste would have missed. Max writes as "we", team-first. Meanwhile one of the loop's own lessons ("write line 1 in the first person") was pushing drafts towards "I". Measured voice now overrides AI-judge lessons, and Max's own edits override both.</p>
 
+<h3>Round announcements, amplified on purpose</h3>
+<p>Launches and funding rounds don't go viral by chance. The companies that get millions of views line up their supporters before posting. FMV can run this as a <strong>launch kit for every portfolio round</strong>, and Max's channel is one part of it.</p>
+<ul>
+  <li><strong>Before:</strong> a 20-second launch film in the 4:5 LinkedIn format, the post text, and a tiered supporter list drawn from the network database: partners and co-investors write their own posts, portfolio founders quote-post, and the wider network and Venture Scouts like and repost. Pick a day that doesn't clash with other portfolio news.</li>
+  <li><strong>On the day:</strong> the founder posts first, from their personal account. FMV and co-investors engage within minutes, set by calendar invites. Max posts his own "why we invested" the same day (pillar 3).</li>
+  <li><strong>The rules:</strong> only real people who were asked. No paid engagement pods, no bots.</li>
+</ul>
+<p class="why"><strong>Why:</strong> a round is the moment the most people care about a portfolio company, and engagement in the first hour decides how far a post travels. Engineering that hour is cheap, and doing it every round compounds for FMV's own brand.</p>
+<figure style="margin:24px 0 8px">
+  <video src="starforge-film.mp4" controls playsinline preload="metadata" style="width:100%;max-width:420px;border-radius:14px;background:#000"></video>
+  <figcaption class="note" style="margin-top:10px">Concept film for Starforge's €6.6M pre-seed, co-led by FMV, made with code and ElevenLabs for this case. It's a concept, not Starforge's official material.</figcaption>
+</figure>
+
 <h2>The engine</h2>
 <p>Three parts, all built and run on 6 December: a content pipeline, a network database, and a loop that turns every run's mistakes into rules for the next one.</p>
 
@@ -226,6 +239,7 @@
 <h3>Network database</h3>
 <p>This copies the master contact database I run at i5growth: one deduplicated list of thousands of investor contacts, a "LinkedIn Network" tag showing which teammate knows each person (built from each teammate's LinkedIn connections export), invite campaigns per teammate, and checks that stop duplicates before import.</p>
 <p>For FMV it holds the European deep-tech ecosystem: founders, scientist-founders, angels, co-investors, tech-transfer offices and accelerators, ecosystem builders, LPs and hardware talent. Each record shows who on the team already knows that person. Every week Max gets a queue of 100 people, each with a drafted note under 200 characters. Warm intros come first ("ask Sebastian for an intro"), then cold connects.</p>
+<p><strong>At FMV this lives in Attio</strong>, not in a separate tool: people as Attio records with segment and network-tag fields, Groovin keeping LinkedIn conversations synced in, and the weekly queue and draft reviews sent to Max in Slack. The SQLite version in the repo is the prototype of that logic.</p>
 <p class="why"><strong>Why:</strong> it turns cold outreach into warm intros and stops two partners messaging the same founder. The network becomes an asset of the firm rather than one person's inbox. People send every request, because LinkedIn bans automating it.</p>
 
 <h3>Comment assist, with automation as an option</h3>
