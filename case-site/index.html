@@ -31,6 +31,8 @@
 <h2>How I read the founder feedback</h2>
 <p>The last batch was well and completions engineers; the founder wants someone who designs a drilling system and brings it to market. Lasater and McLoughlin ("to beat") build and sell drilling hardware. Paraschiv ("not quite") plans wells.</p>
 <p>Proof point: the founder writes "Steve McCloughlin"; the matching profile is Steve McLoughlin (extended-reach drilling, later CEO of Triton Renewable Solutions). A Stephen John McLoughlin co-invented Lasater's steering-tool patent US 6,808,027 (filed 2001), so the founder's two favourite benchmarks very likely built a product together. Nothing public links the inventor to the profile yet, so I'd confirm it with the founder.</p>
+<blockquote><p><strong>How I worked here.</strong> I didn't start from LinkedIn searches; I started from the founder's feedback. It said two things: what was wrong with the last batch (well engineers) and who the founder rates (Lasater and McLoughlin). So I treated those benchmarks as the spec: what did they actually build and sell?</p>
+<p>From there I went wide on purpose, then cut with explicit filters and a written score, so the founder can disagree with a number instead of a gut feeling. Claude Code research agents ran the lanes in parallel (LinkedIn searches, patents, papers, institutes, conferences). I read every profile that survived and chose the final ten. The founder's 1 to 3 ratings feed back into the weights, so the second batch is better than the first.</p></blockquote>
 <h2>Method: wide longlist, benchmark-out, then cut hard</h2>
 <ol>
 <li><strong>Read the benchmarks for what they built, not their titles.</strong></li>
@@ -50,7 +52,7 @@
 <p>All ten clear the bar now.</p>
 <p>Conflict check: German electro-impulse research comes from TU Dresden and Freiberg, likely Telura's roots, so I ask the founders before approaching anyone there.</p>
 <h2>Outreach: warm first, cold as backup</h2>
-<p>Each profile sits in Attio with score, evidence and warm path. A partner or mutual contact asks first, then double opt-in intro: Telura's founders ask their KIT, ETH and SPRIND contacts, and we ask Netecke and Manning once the founders agree. The founder rates profiles 1 to 3 in a weekly Slack thread. Cold only where no path exists, and I approve every message:</p>
+<p>Each profile sits in Attio with score, evidence and warm path. A partner or mutual contact asks first, then double opt-in intro: Telura's founders ask their KIT, ETH and SPRIND contacts, and we ask Netecke and Manning once the founders agree. To find those paths we built a system for it: the network database from Part 2 (<a href="https://github.com/Hagetino/fmv-content-engine/blob/main/network.py">network.py</a>) imports the LinkedIn connections of FMV's partners and portfolio founders, checks who already knows each candidate, and suggests who should ask: a founder from the portfolio or a partner at the firm, whoever is closest. The founder rates profiles 1 to 3 in a weekly Slack thread. Cold only where no path exists, and I approve every message:</p>
 <table>
 <thead>
 <tr>
