@@ -254,7 +254,7 @@ PAGE = f"""<!DOCTYPE html>
 <nav class="top"><div class="in"><a class="brand" href="#top">Lukas Hager<br><span class="tone" style="font-weight:400">case study for first momentum</span></a><a href="#hiring">Hiring</a><a href="#branding">Branding</a><a href="#talent">Talent pool</a><a href="#how">How we work</a><a class="gh" href="{GH}">GitHub</a></div></nav>
 <main id="top">
 <header class="hero">
-<div class="box"><h1>Hiring, brand and talent pool, as one system</h1>
+<div class="box"><p class="hey" style="grid-column:1/-1;margin:0 0 -8px;font-family:var(--display);text-transform:uppercase;font-size:14px;color:var(--purple)">Hey hey, sorry for stealing your website design ■</p><h1>Hiring, brand and talent pool, as one system</h1>
 <div class="side"><p style="margin-top:0"><span class="tone">three tasks, one idea:</span> start from what founders already like, let their ratings flow back, and keep a human on every message that goes out.</p><p class="tone" style="margin-bottom:0">Lukas Hager · Platform Associate case · 6 Dec 2026</p></div></div>
 </header>
 <div class="split" style="margin-top:28px">
