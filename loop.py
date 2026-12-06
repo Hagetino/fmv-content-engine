@@ -25,22 +25,41 @@ RUN = dt.datetime.now().strftime("%Y%m%d-%H%M")
 SCORES = DATA / "scores.jsonl"
 
 
+def evidence(idea):
+    """Source text the drafter and judge both see, so sourcing is checkable, not guessed."""
+    items = {i["id"]: i for i in load_json(DATA / "items.json", [])}
+    rows = [items[s] for s in idea.get("source_ids", []) if s in items]
+    return "\n".join(f"- [{r['source']}] {r['title']} :: {r['summary']} ({r['url'][:80]}...)" for r in rows) or "(none)"
+
+
 def draft(idea, critique=None, previous=None):
     fix = f"\n\nPrevious version:\n{previous}\n\nJudge's critique to fix:\n{critique}\nRewrite fully." if previous else ""
     return claude(f"""{ctx()}
 
 Write one LinkedIn post as Max for this plan:
 {json.dumps(idea, indent=1)}
+Evidence you may use (title and summary of each source):
+{evidence(idea)}
 120-220 words, start with the hook, one thing only, only facts you can attribute to the source URLs
 (open them). Output only the post.{fix}""")
 
 
-def judge(post, idea):
+def judge(post, idea, n=2):
+    """Average n independent judge calls: one judge alone swings about +-1 point."""
+    runs = [judge_once(post, idea) for _ in range(n)]
+    j = min(runs, key=lambda r: r["avg"])            # keep the harsher critique to fix
+    j["scores"] = {k: round(statistics.mean(r["scores"][k] for r in runs), 1) for k in RUBRIC}
+    j["avg"] = round(statistics.mean(j["scores"].values()), 2)
+    j["weakest"] = min(j["scores"], key=j["scores"].get)
+    return j
+
+
+def judge_once(post, idea):
     out = claude(f"""You are a strict editor for a deep-tech VC's LinkedIn. Score this post 0-10 on each criterion:
 - ecosystem_focus: is it about European startups, founders, rounds or the ecosystem (not physics for its own sake)?
 - one_thing: does every line serve one point?
-- voice: does it sound like this person? Voice guide:\n{(CFG/'voice.md').read_text()[:2500]}
-- sourcing: is every number/claim attributable to {idea.get('source_urls', [])[:3]} or common knowledge?
+- voice: does it sound like this person? Voice guide:\n{(CFG/'voice.md').read_text()[:6000]}
+- sourcing: is every number/claim supported by this evidence or common knowledge? Evidence:\n{evidence(idea)}
 - hook: would a founder stop scrolling at line 1?
 - audience_fit: is it useful to {idea.get('funnel')} readers (founders, scientist-founders, co-investors)?
 Return ONLY JSON: {{"scores": {{criterion: int}}, "weakest": "criterion", "critique": "the one concrete fix",
