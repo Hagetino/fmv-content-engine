@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"></head>
 <body>
-<div class="ticker"><div class="in"><span>hiring</span><span>telura</span><span>personal branding</span><span>dr. maximilian ochs</span><span>talent pool</span><span>prototype</span><span>how we work</span><span>github</span><span>hiring</span><span>telura</span><span>personal branding</span><span>dr. maximilian ochs</span><span>talent pool</span><span>prototype</span><span>how we work</span><span>github</span></div></div>
+<div class="ticker"><div class="in"><span>hiring</span><span>telura</span><span>personal branding</span><span>dr. maximilian ochs</span><span>talent pool</span><span>how we work</span><span>github</span><span>hiring</span><span>telura</span><span>personal branding</span><span>dr. maximilian ochs</span><span>talent pool</span><span>how we work</span><span>github</span></div></div>
 <nav class="top"><div class="in"><a class="brand" href="#top">Lukas Hager<br><span class="tone" style="font-weight:400">case study for first momentum</span></a><a href="#hiring">Hiring</a><a href="#branding">Branding</a><a href="#talent">Talent pool</a><a href="#how">How we work</a><a class="gh" href="https://github.com/Hagetino/fmv-content-engine">GitHub</a></div></nav>
 <main id="top">
 <header class="hero">
@@ -292,8 +292,6 @@
 <section id="talent"><div class="wrap">
 <div class="sechead"><h2>AI tools and workflows: talent pool</h2><p>A pocket CRM for every team member, and four loops that keep the network current, searchable and useful to founders</p></div>
 <figure><video src="media/talent-pool.mp4" controls playsinline preload="metadata"></video><figcaption>62-second walkthrough of the pocket CRM and the four loops, made in code for this case with demo data. <a href="media/talent-loops.html" target="_blank" rel="noopener">Watch it as a live HTML animation</a>.</figcaption></figure>
-<div class="btns"><a class="btn" href="prototype.html">Open the working prototype</a></div>
-<p class="note" style="margin-top:-6px">Search in plain language over a mock pool of 40 fictional people, the openness signals, and the weekly founder update.</p>
 <style>
 .tp-diagram{margin:28px 0 8px;overflow-x:auto;background:#fff;border:1px solid var(--ink)}
 .tp-diagram svg{display:block;min-width:660px;width:100%;height:auto}
@@ -555,13 +553,12 @@ Lars is a weak match on the brief: nothing on bin picking, ROS2 or factory lines
 </div></details>
 
 <div class="prose tp-group">
-<h2>Bonus: prototype and prompts</h2>
+<h2>Bonus: prompts</h2>
 <ul>
-<li><strong><a href="prototype.html">Working prototype</a>:</strong> search, an openness table and the founder update on 40 fictional people. Its query reading is rule-based, standing in for the prompt below.</li>
 <li><strong><a href="https://github.com/Hagetino/fmv-content-engine/tree/main/talent">Four Claude prompts</a></strong> for search, chat signals, the founder update and the pocket CRM memo, with fictional samples, a run script and a check script that tests the privacy and pronoun rules after every run.</li>
 <li><strong>The prompts were improved in loops.</strong> The founder update went through five versions. It stopped guessing pronouns from first names and stopped inventing comparisons. It no longer passes on what a candidate said about their employer, and it anonymises anyone who hasn't agreed to be shown. The memo prompt went through three: it no longer hides a whole person because of one off-the-record remark, and it never stores confidential information about other companies. Each version's output is in the repo.</li>
 </ul>
-<p class="why"><strong>Tools I used:</strong> Claude Code (Claude Opus) to design and write this part and the prototype, Claude Sonnet through the Claude CLI to test the prompts, and a fresh Claude agent as a grader against a rubric built from the brief. I fixed what it found. The decisions and wording are mine.</p>
+<p class="why"><strong>Tools I used:</strong> Claude Code (Claude Opus) to design and write this part, Claude Sonnet through the Claude CLI to test the prompts, and a fresh Claude agent as a grader against a rubric built from the brief. I fixed what it found. The decisions and wording are mine.</p>
 </div>
 
 </div></section>
@@ -573,7 +570,7 @@ Lars is a weak match on the brief: nothing on bin picking, ROS2 or factory lines
 </div>
 <table>
 <tr><th>Agent</th><th>Owned</th><th>Output</th></tr>
-<tr><td>Hub session (Claude Code, MacBook)</td><td>Parts 1 and 3, the talent-pool prototype, the grading loop</td><td>Shortlist of 10, prototype, scoring rubric</td></tr>
+<tr><td>Hub session (Claude Code, MacBook)</td><td>Parts 1 and 3, the grading loop</td><td>Shortlist of 10, scoring rubric</td></tr>
 <tr><td>Research subagents (in parallel)</td><td>Benchmarks, German and international lanes, institutes, patents</td><td>Candidate evidence with sources</td></tr>
 <tr><td>Content-engine session (Claude Code, Mac mini)</td><td>Part 2: voice analysis, engine, network and comment tools, this site</td><td><a href="https://github.com/Hagetino/fmv-content-engine">GitHub repo</a>, deep dive</td></tr>
 <tr><td>Film session (Claude Code + ElevenLabs + Veo)</td><td>Starforge round film, talent-pool video</td><td>The two films on this page</td></tr>

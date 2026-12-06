@@ -204,7 +204,7 @@ HOW = f"""
 </div>
 <table>
 <tr><th>Agent</th><th>Owned</th><th>Output</th></tr>
-<tr><td>Hub session (Claude Code, MacBook)</td><td>Parts 1 and 3, the talent-pool prototype, the grading loop</td><td>Shortlist of 10, prototype, scoring rubric</td></tr>
+<tr><td>Hub session (Claude Code, MacBook)</td><td>Parts 1 and 3, the grading loop</td><td>Shortlist of 10, scoring rubric</td></tr>
 <tr><td>Research subagents (in parallel)</td><td>Benchmarks, German and international lanes, institutes, patents</td><td>Candidate evidence with sources</td></tr>
 <tr><td>Content-engine session (Claude Code, Mac mini)</td><td>Part 2: voice analysis, engine, network and comment tools, this site</td><td><a href="{GH}">GitHub repo</a>, deep dive</td></tr>
 <tr><td>Film session (Claude Code + ElevenLabs + Veo)</td><td>Starforge round film, talent-pool video</td><td>The two films on this page</td></tr>
@@ -246,7 +246,7 @@ HOW = f"""
 </section>
 """
 
-TICK = "".join(f"<span>{t}</span>" for t in ["hiring","telura","personal branding","dr. maximilian ochs","talent pool","prototype","how we work","github"])
+TICK = "".join(f"<span>{t}</span>" for t in ["hiring","telura","personal branding","dr. maximilian ochs","talent pool","how we work","github"])
 PAGE = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -285,8 +285,6 @@ PAGE = f"""<!DOCTYPE html>
 <h2>AI tools and workflows: talent pool</h2>
 <p class="sub">A pocket CRM for every team member, and four loops that keep the network current, searchable and useful to founders</p>
 <figure><video src="media/talent-pool.mp4" controls playsinline preload="metadata"></video><figcaption>62-second walkthrough of the pocket CRM and the four loops, made in code for this case with demo data. <a href="media/talent-loops.html" target="_blank" rel="noopener">Watch it as a live HTML animation</a>.</figcaption></figure>
-<div class="btns"><a class="btn" href="prototype.html">Open the working prototype</a></div>
-<p class="note" style="margin-top:-6px">Search in plain language over a mock pool of 40 fictional people, the openness signals, and the weekly founder update.</p>
 {TALENT}
 </section>
 {HOW}
