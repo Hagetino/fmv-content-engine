@@ -170,6 +170,7 @@ PART2 = f"""
 <div class="prose">
 <p>His moves: conviction plus one emoji up front ("I'm very excited about this one ⚡"), the bottleneck before the company ("More voltage = even higher power."), hard units with a now-versus-later comparison ("1 MW per rack (vs. 30 to 120 kW today)"), co-investors credited before "and us, First Momentum Ventures", and founders named by first name.</p>
 <p class="why"><strong>Why it matters:</strong> Max writes as "we", team-first, while the drafts were drifting towards "I". So the measured voice overrides the AI judge's rules, and Max's own edits override both.</p>
+<p class="why"><strong>It gets better with use:</strong> the more Max edits drafts and the more his posts run, the closer the engine gets to his voice and to what founders respond to. Each edit becomes a rule, and the analytics re-weight the pillars every month.</p>
 
 <h2>The engine</h2>
 </div>
@@ -280,6 +281,8 @@ PAGE = f"""<!DOCTYPE html>
 <a href="#talent"><i>45 min</i><b>Talent pool</b><span>A pocket CRM for the team, four loops, a founder update that learns.</span></a>
 </div>
 <p class="splitnote">Widths follow the suggested 90 + 45 + 45 minute split.</p>
+<div class="card" style="margin-top:28px"><h3>Built to get better with use</h3>
+<p style="margin:0">Most of this starts as a good first version and improves every time it runs. In hiring, the founder rates each profile 1 to 3, and those ratings re-weight the score for the next batch. On LinkedIn, every edit Max makes to a draft becomes a rule the engine reads first next time, and monthly analytics shift the topic mix towards what founders actually respond to. In the talent pool, founder ratings decide who gets surfaced again. The first week is the worst it will ever be.</p></div>
 
 <section id="hiring">
 <h2>Hiring: candidate sourcing</h2>
