@@ -26,7 +26,7 @@ Lukas's point: launches and funding rounds don't go viral by chance. People come
    - Agencies charge $10-25k per film and sell paid creator distribution on top.
 
 ## Suggested FMV angle: a "portfolio launch kit" the fund runs for each round
-- A 20 s launch clip, 4:5 for LinkedIn. Sample: ~/Documents/AI-HQ/fm-case-videos/fm-round-announcement-sample.mp4, with the template in round-announcement/.
+- A 24 s launch film, 4:5 for LinkedIn. Worked example: the Starforge pre-seed film (~/Documents/AI-HQ/fm-case-videos/starforge-round-film-concept.mp4, small copy in site/starforge-film.mp4). Story: problem, what they do, "So we raised" on the drop, who backed it, what the money is for, "And to make fusion boring" (CEO's own line), logo and hiring. Concept only, not an official Starforge video.
 - Post text template (in round-announcement/README.md).
 - Tiered supporter list: partners, portfolio founders, Venture Scouts, the talent pool, co-investors.
 - Calendar invites for the first 60 minutes.

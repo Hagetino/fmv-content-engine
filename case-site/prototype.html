@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent Pool Prototype</title>
+<style>
+:root{
+  --bg:#f7f7f5; --surface:#ffffff; --text:#1d1d1b; --muted:#6b6b66; --line:#e4e4df;
+  --accent:#2f5bd3; --accent-soft:#e8eefc; --good:#2e7d4f; --warn:#a8641a; --chip:#f0f0ec; --on-accent:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141413; --surface:#1c1c1a; --text:#ecece8; --muted:#9a9a93; --line:#2e2e2b;
+    --accent:#7f9cf0; --accent-soft:#1f2740; --good:#6cc392; --warn:#e0a55c; --chip:#262624; --on-accent:#10183a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141413; --surface:#1c1c1a; --text:#ecece8; --muted:#9a9a93; --line:#2e2e2b;
+  --accent:#7f9cf0; --accent-soft:#1f2740; --good:#6cc392; --warn:#e0a55c; --chip:#262624; --on-accent:#10183a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;font-weight:650;letter-spacing:-.01em}
+.demo{font-size:12px;color:var(--warn);border:1px solid var(--warn);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin:6px 0 18px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px}
+nav button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font:inherit;color:var(--muted);cursor:pointer}
+nav button.on{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+.searchrow{display:flex;gap:8px}
+input[type=text]{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
+input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.btn{padding:10px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font:inherit;font-weight:600;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.examples button{font:inherit;font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+.examples button:hover{border-color:var(--accent)}
+.read{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:16px 0 6px;font-size:13px}
+.read .lbl{color:var(--muted);margin-right:4px}
+.chip{background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:3px 8px;font-size:13px}
+.chip.kw{background:var(--chip);color:var(--text)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:4px 16px}
+.card h3{margin:0;font-size:15px;font-weight:620}
+.card .sub{color:var(--muted);font-size:13px}
+.why{font-size:14px;margin-top:4px}
+.why b{font-weight:600}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;background:var(--chip);border-radius:5px;padding:1px 7px;color:var(--muted)}
+.score{text-align:right;min-width:92px}
+.score .n{font-size:22px;font-weight:650;line-height:1}
+.score .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.bar{height:4px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.avail-open{color:var(--good)} .avail-conversation{color:var(--warn)} .avail-not{color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
+th:hover{color:var(--text)}
+td .sig{display:block;font-size:13px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.formula{font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit}
+pre#digest{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0}
+.hidden{display:none}
+.empty{color:var(--muted);padding:20px 0}
+.theme{font:inherit;font-size:12px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:2px 10px;cursor:pointer}
+@media (max-width:640px){.card{grid-template-columns:1fr}.score{text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Talent Pool</h1>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="demo">Demo data: all people and companies are fictional</span>
+      <button class="theme" id="themeBtn">Theme</button>
+    </div>
+  </header>
+  <p class="note">Offline prototype. Query parsing, "why this match" lines and digest wording are rule-based here. In production these would be Claude calls on top of an Attio sync with hybrid (keyword + vector) search.</p>
+
+  <nav>
+    <button data-tab="search" class="on">Search</button>
+    <button data-tab="signals">Openness signals</button>
+    <button data-tab="digest">Founder update</button>
+  </nav>
+
+  <section id="tab-search">
+    <div class="searchrow">
+      <input type="text" id="q" placeholder="Describe who you need, in plain words" autocomplete="off">
+      <button class="btn" id="go">Search</button>
+    </div>
+    <div class="examples" id="examples"></div>
+    <div class="read" id="read"></div>
+    <div class="meta" id="meta"></div>
+    <div id="results"></div>
+  </section>
+
+  <section id="tab-signals" class="hidden">
+    <div class="formula">
+      Openness score 0 to 100: <code>min(100, sum(weight × 0.5^(age_days / half_life)))</code>. Recent signals count fully, old ones fade. "Not looking" subtracts. Click a column to sort.
+    </div>
+    <div class="tablewrap"><table id="sigtable"></table></div>
+  </section>
+
+  <section id="tab-digest" class="hidden">
+    <div class="row">
+      <select id="role"></select>
+      <button class="btn" id="copy">Copy text</button>
+      <span class="meta" id="copied" style="margin:0"></span>
+    </div>
+    <p class="note">Weekly, same weekday, per open role. Skipped: people marked "not looking" (they still show in search), people this founder already rated, and anyone shown in the last 4 weeks. Platform checks the draft before it goes out.</p>
+    <div class="read" id="digestRead"></div>
+    <pre id="digest"></pre>
+  </section>
+</div>
+
+<script>
+// ---------- Demo data (fictional) ----------
+const TODAY = new Date("2026-12-06");
+// fn: function key. dom: domain tags. sk: skills. loc: city. rel: open to relocate. st: stage pref (early|any|late)
+// av: open | conversation | not. sig: [signalKey, ageDays]. last: days since last interaction. conn: team member. rt: founder rating [company, 1-3]
+const PEOPLE = [
+ {n:"Lena Marquardt",t:"Senior Computer Vision Engineer",c:"Halvor Automation",fn:"cv",dom:["industrial robotics","manufacturing"],sk:["pytorch","6d pose estimation","bin picking","ros2"],loc:"Munich",rel:false,st:"early",av:"open",sig:[["said_open",12],["tenure",0],["event",20]],last:12,conn:"Jonas",rt:null},
+ {n:"Tobias Rehn",t:"Perception Engineer",c:"Kestrel Mobile Robots",fn:"cv",dom:["industrial robotics","warehouse automation"],sk:["slam","point clouds","c++","ros2"],loc:"Munich",rel:false,st:"early",av:"conversation",sig:[["layoffs",40],["reply",9]],last:9,conn:"Mira",rt:["Krallo Robotics",1]},
+ {n:"Aiko Brandt",t:"Machine Vision Lead",c:"Feldmann Industrietechnik",fn:"cv",dom:["industrial robotics","quality inspection"],sk:["defect detection","halcon","pytorch","edge deployment"],loc:"Stuttgart",rel:true,st:"any",av:"open",sig:[["open_to_work",18],["colleagues_left",50]],last:30,conn:"Jonas",rt:null},
+ {n:"Mateo Quiroga",t:"Computer Vision Researcher",c:"TU Munich (postdoc)",fn:"research",dom:["robotics","manipulation"],sk:["grasp learning","diffusion policies","pytorch"],loc:"Munich",rel:false,st:"early",av:"open",sig:[["said_open",30],["jobboard",25]],last:25,conn:"Clara",rt:null},
+ {n:"Sven Ohlsen",t:"Staff CV Engineer",c:"Autonomous Trucks GmbH",fn:"cv",dom:["autonomous driving"],sk:["3d detection","lidar","tensorrt"],loc:"Munich",rel:false,st:"late",av:"not",sig:[["not_looking",20],["tenure",0]],last:20,conn:"Mira",rt:null},
+ {n:"Priya Natarajan",t:"Robotics Software Engineer",c:"Orbis Fulfilment",fn:"robotics",dom:["industrial robotics","warehouse automation"],sk:["motion planning","ros2","c++","computer vision"],loc:"Berlin",rel:true,st:"early",av:"open",sig:[["company_trouble",35],["reply",14]],last:14,conn:"Jonas",rt:null},
+ {n:"Felix Hartung",t:"Embedded Vision Engineer",c:"Sensora Systems",fn:"cv",dom:["industrial robotics","embedded"],sk:["fpga","camera pipelines","opencv","c++"],loc:"Munich",rel:false,st:"early",av:"open",sig:[["advisor_title",10]],last:60,conn:"Clara",rt:null},
+ {n:"Ines Carvalho",t:"ML Engineer, Vision",c:"Lisbon Retail AI",fn:"cv",dom:["retail","video analytics"],sk:["pytorch","tracking","mlops"],loc:"Lisbon",rel:true,st:"early",av:"open",sig:[["jobboard",8],["newsletter",15]],last:15,conn:"Mira",rt:null},
+ {n:"Jakob Steiner",t:"Head of Robotics",c:"Alpenarm (dissolved)",fn:"robotics",dom:["industrial robotics","manipulation"],sk:["team lead","hardware-software integration","ros2"],loc:"Zurich",rel:true,st:"early",av:"open",sig:[["dissolved",21],["said_open",15]],last:15,conn:"Jonas",rt:["Krallo Robotics",2]},
+ {n:"Hannah Vogt",t:"Robotics Engineer",c:"Kuhlmann Robotics",fn:"robotics",dom:["industrial robotics"],sk:["kinematics","plc","python"],loc:"Augsburg",rel:true,st:"any",av:"not",sig:[["tenure",0]],last:200,conn:"Clara",rt:null},
+ {n:"Daniel Mwangi",t:"Senior ML Engineer",c:"Fintrail",fn:"ml",dom:["fintech"],sk:["llm","ranking","python","pytorch"],loc:"Berlin",rel:false,st:"early",av:"open",sig:[["open_to_work",6],["event",10]],last:10,conn:"Mira",rt:null},
+ {n:"Clara Weidinger",t:"LLM Infrastructure Engineer",c:"Nordlicht AI",fn:"ml",dom:["llm infra"],sk:["inference","cuda","kubernetes"],loc:"Berlin",rel:false,st:"early",av:"conversation",sig:[["manager_left",30],["reply",5]],last:5,conn:"Jonas",rt:null},
+ {n:"Rafael Ortega",t:"Research Scientist",c:"Helix Labs",fn:"research",dom:["llm","reinforcement learning"],sk:["rlhf","jax","evals"],loc:"London",rel:false,st:"any",av:"not",sig:[["not_looking",45]],last:45,conn:"Clara",rt:null},
+ {n:"Sofia Lindqvist",t:"Applied Scientist",c:"Brightwave Health",fn:"ml",dom:["healthcare","medical imaging"],sk:["segmentation","pytorch","regulatory ml"],loc:"Zurich",rel:false,st:"early",av:"open",sig:[["funding_trouble",28],["said_open",20]],last:20,conn:"Mira",rt:null},
+ {n:"Moritz Engel",t:"Hardware Engineer",c:"Voltaro Batteries",fn:"hardware",dom:["battery","energy storage"],sk:["bms","pcb design","altium"],loc:"Munich",rel:false,st:"early",av:"open",sig:[["layoffs",15],["jobboard",12]],last:12,conn:"Jonas",rt:null},
+ {n:"Yara Haddad",t:"Electronics Lead",c:"Skylift Drones",fn:"hardware",dom:["drones","aerospace"],sk:["pcb design","power electronics","embedded c"],loc:"Munich",rel:false,st:"early",av:"conversation",sig:[["vesting",0],["reply",20]],last:20,conn:"Clara",rt:null},
+ {n:"Oskar Nilsen",t:"Mechanical Design Engineer",c:"Fjord Robotics",fn:"hardware",dom:["industrial robotics","grippers"],sk:["cad","solidworks","dfm"],loc:"Berlin",rel:true,st:"early",av:"open",sig:[["acquired",60]],last:90,conn:"Mira",rt:null},
+ {n:"Elena Petrova",t:"Firmware Engineer",c:"Quantix Sensors",fn:"hardware",dom:["sensors","iot"],sk:["rust","embedded c","rtos"],loc:"Zurich",rel:false,st:"any",av:"not",sig:[],last:150,conn:"Jonas",rt:null},
+ {n:"Thomas Gruber",t:"Senior Drilling Engineer",c:"Ostalpen Energie",fn:"drilling",dom:["geothermal","drilling"],sk:["directional drilling","well design","hpht"],loc:"Munich",rel:false,st:"early",av:"open",sig:[["said_open",25],["tenure",0]],last:25,conn:"Clara",rt:["Tiefbohr Energy",1]},
+ {n:"Kari Haugen",t:"Drilling Superintendent",c:"North Sea Offshore",fn:"drilling",dom:["oil and gas","drilling"],sk:["well control","rig operations","hse"],loc:"Stavanger",rel:true,st:"any",av:"open",sig:[["layoffs",20],["open_to_work",14]],last:30,conn:"Jonas",rt:null},
+ {n:"Benedikt Raab",t:"Geothermal Reservoir Engineer",c:"Erdwärme Bayern",fn:"drilling",dom:["geothermal","subsurface"],sk:["reservoir modelling","petrel","python"],loc:"Munich",rel:false,st:"early",av:"conversation",sig:[["reply",7],["event",18]],last:7,conn:"Mira",rt:null},
+ {n:"Lucia Fernández",t:"Drilling Data Scientist",c:"Petrosur",fn:"drilling",dom:["drilling","oil and gas"],sk:["rate of penetration models","python","time series"],loc:"Madrid",rel:true,st:"early",av:"open",sig:[["jobboard",5],["newsletter",9]],last:9,conn:"Clara",rt:null},
+ {n:"Andreas Kofler",t:"Well Engineer",c:"Alpine Geo",fn:"drilling",dom:["geothermal","drilling"],sk:["casing design","cementing"],loc:"Zurich",rel:false,st:"any",av:"not",sig:[["not_looking",80]],last:80,conn:"Jonas",rt:null},
+ {n:"Marie Dubois",t:"Founding Account Executive",c:"Stackwise (acquired)",fn:"gtm",dom:["b2b saas","devtools"],sk:["enterprise sales","founder-led sales handover","meddic"],loc:"Berlin",rel:false,st:"early",av:"open",sig:[["acquired",45],["said_open",10]],last:10,conn:"Mira",rt:["Lumen Ledger",1]},
+ {n:"Jonathan Pike",t:"Head of Sales DACH",c:"Cloudmetric",fn:"gtm",dom:["b2b saas","fintech"],sk:["team building","enterprise sales","german"],loc:"Munich",rel:false,st:"any",av:"conversation",sig:[["manager_left",25],["tenure",0]],last:25,conn:"Jonas",rt:null},
+ {n:"Nadia Rahimi",t:"Growth Marketing Lead",c:"Parcelpoint",fn:"gtm",dom:["marketplaces","b2c"],sk:["paid acquisition","lifecycle","sql"],loc:"Berlin",rel:false,st:"early",av:"open",sig:[["open_to_work",3]],last:40,conn:"Clara",rt:null},
+ {n:"Ole Sørensen",t:"Industrial Sales Engineer",c:"Danfab Automation",fn:"gtm",dom:["industrial robotics","manufacturing"],sk:["technical sales","oem partnerships","german"],loc:"Munich",rel:true,st:"early",av:"open",sig:[["reply",12],["event",12]],last:12,conn:"Mira",rt:null},
+ {n:"Charlotte Baker",t:"VP Revenue",c:"Ledgerline",fn:"gtm",dom:["fintech","b2b saas"],sk:["revenue operations","enterprise sales"],loc:"London",rel:false,st:"late",av:"not",sig:[["not_looking",30]],last:30,conn:"Jonas",rt:null},
+ {n:"Paul Reinholz",t:"Customer Success Lead",c:"Fabrik OS",fn:"gtm",dom:["manufacturing","b2b saas"],sk:["onboarding","german","account management"],loc:"Stuttgart",rel:true,st:"early",av:"open",sig:[["funding_trouble",50],["jobboard",20]],last:20,conn:"Clara",rt:null},
+ {n:"Wei Zhang",t:"Robot Learning Engineer",c:"Graspwise",fn:"robotics",dom:["robotics","manipulation","industrial robotics"],sk:["imitation learning","computer vision","pytorch"],loc:"London",rel:true,st:"early",av:"open",sig:[["said_open",8],["colleagues_left",30]],last:8,conn:"Mira",rt:null},
+ {n:"Julia Hoffmann",t:"Product Manager, Robotics",c:"Kestrel Mobile Robots",fn:"product",dom:["industrial robotics","warehouse automation"],sk:["roadmapping","customer discovery"],loc:"Munich",rel:false,st:"early",av:"conversation",sig:[["layoffs",40],["reply",18]],last:18,conn:"Jonas",rt:null},
+ {n:"Arjun Mehta",t:"Senior Product Manager",c:"Paylane",fn:"product",dom:["fintech","payments"],sk:["api products","pricing"],loc:"Berlin",rel:false,st:"any",av:"open",sig:[["jobboard",30]],last:60,conn:"Clara",rt:null},
+ {n:"Lars Becker",t:"Founder (startup wound down)",c:"Visiontrack (dissolved)",fn:"cv",dom:["industrial robotics","quality inspection"],sk:["computer vision","founder","hiring"],loc:"Munich",rel:false,st:"early",av:"open",sig:[["dissolved",35],["said_open",14],["event",14]],last:14,conn:"Clara",rt:null},
+ {n:"Emma Kowalczyk",t:"Data Engineer",c:"Freightly",fn:"ml",dom:["logistics"],sk:["dbt","spark","airflow"],loc:"Warsaw",rel:true,st:"early",av:"open",sig:[["newsletter",6]],last:6,conn:"Mira",rt:null},
+ {n:"Gabriel Laurent",t:"Computer Vision Engineer",c:"Optiq Medical",fn:"cv",dom:["medical imaging"],sk:["segmentation","pytorch","onnx"],loc:"Zurich",rel:true,st:"early",av:"conversation",sig:[["manager_left",15],["reply",10]],last:10,conn:"Jonas",rt:null},
+ {n:"Fatima El-Amin",t:"Robotics Researcher",c:"ETH Zurich (PhD, finishing)",fn:"research",dom:["robotics","legged robots"],sk:["reinforcement learning","sim2real","isaac sim"],loc:"Zurich",rel:true,st:"early",av:"open",sig:[["jobboard",14],["event",30]],last:30,conn:"Clara",rt:null},
+ {n:"Niklas Ritter",t:"Controls Engineer",c:"Bauer Antriebstechnik",fn:"robotics",dom:["industrial robotics","motion control"],sk:["control theory","plc","matlab"],loc:"Munich",rel:false,st:"any",av:"open",sig:[["tenure",0],["advisor_title",40]],last:100,conn:"Mira",rt:null},
+ {n:"Hugo Martins",t:"Solutions Architect",c:"Edgecore AI",fn:"gtm",dom:["edge ai","industrial robotics"],sk:["pre-sales","computer vision","customer demos"],loc:"Lisbon",rel:true,st:"early",av:"conversation",sig:[["reply",4]],last:4,conn:"Mira",rt:null},
+ {n:"Anja Köhler",t:"Head of People",c:"Treelane",fn:"ops",dom:["b2b saas"],sk:["hiring","early-stage ops","german"],loc:"Berlin",rel:false,st:"early",av:"open",sig:[["company_trouble",20],["said_open",20]],last:20,conn:"Jonas",rt:null},
+ {n:"Victor Ilić",t:"Senior CV Engineer",c:"Danfab Automation",fn:"cv",dom:["industrial robotics","manufacturing"],sk:["3d vision","structured light","c++","pytorch"],loc:"Vienna",rel:true,st:"early",av:"not",sig:[["reply",60],["not_looking",60]],last:60,conn:"Clara",rt:null},
+];
+
+// ---------- Openness score ----------
+const SIGNALS = {
+  said_open:{w:40,hl:60,label:"Told us they are open"},
+  open_to_work:{w:35,hl:90,label:"'Open to work' on LinkedIn"},
+  advisor_title:{w:35,hl:90,label:"Title changed to advisor/consultant"},
+  dissolved:{w:30,hl:120,label:"Company dissolved"},
+  layoffs:{w:30,hl:120,label:"Employer had layoffs"},
+  funding_trouble:{w:30,hl:120,label:"Employer failed to raise"},
+  company_trouble:{w:30,hl:120,label:"Employer in trouble (news)"},
+  acquired:{w:30,hl:120,label:"Employer acquired"},
+  jobboard:{w:25,hl:45,label:"Active on our job board"},
+  reply:{w:15,hl:30,label:"Replied to us"},
+  event:{w:15,hl:30,label:"Came to our event"},
+  newsletter:{w:15,hl:30,label:"Clicked a role in newsletter"},
+  manager_left:{w:15,hl:90,label:"Manager left"},
+  colleagues_left:{w:15,hl:90,label:"Close colleagues left"},
+  tenure:{w:10,hl:0,label:"2 to 4 years in role"},
+  vesting:{w:10,hl:0,label:"Vesting cliff passed"},
+  not_looking:{w:-30,hl:120,label:"Said not looking"},
+};
+function openness(p){
+  let s=0;
+  for(const [k,age] of p.sig){const d=SIGNALS[k]; s+= d.hl? d.w*Math.pow(0.5,age/d.hl) : d.w;}
+  return Math.max(0,Math.min(100,Math.round(s)));
+}
+function sigText(p){
+  return p.sig.slice().sort((a,b)=>Math.abs(SIGNALS[b[0]].w)-Math.abs(SIGNALS[a[0]].w))
+    .map(([k,age])=>SIGNALS[k].label+(SIGNALS[k].hl? ` (${age}d ago)`:""));
+}
+PEOPLE.forEach((p,i)=>{p.id=i;p.score=openness(p);});
+
+// ---------- Query parsing (rule-based stand-in for a Claude call) ----------
+const ROLE_SYN = [
+  {fn:"cv",label:"computer vision engineer",re:/computer vision|\bcv\b|machine vision|perception|vision engineer|image/},
+  {fn:"robotics",label:"robotics engineer",re:/robotics engineer|robot(ics)? software|controls? engineer|robot learning/},
+  {fn:"ml",label:"ML engineer",re:/\bml\b|machine learning|llm|data (engineer|scientist)|ai engineer/},
+  {fn:"research",label:"researcher",re:/research(er)?|scientist|phd|postdoc/},
+  {fn:"hardware",label:"hardware engineer",re:/hardware|electronics|firmware|mechanical|pcb|embedded/},
+  {fn:"drilling",label:"drilling engineer",re:/drill|well engineer|geotherm|reservoir/},
+  {fn:"gtm",label:"go-to-market",re:/sales|\bgtm\b|go.to.market|account exec|\bae\b|growth|marketing|revenue|customer success/},
+  {fn:"product",label:"product manager",re:/product manager|\bpm\b|product lead/},
+  {fn:"ops",label:"operations / people",re:/\bops\b|operations|people|talent|hr\b/},
+];
+const DOMAIN_SYN = [
+  {d:"industrial robotics",re:/industrial robot|factory|manufactur|automation|bin picking|robotic arm|cobot/},
+  {d:"warehouse automation",re:/warehouse|logistics robot|fulfil/},
+  {d:"manipulation",re:/manipulat|grasp/},
+  {d:"medical imaging",re:/medical|health/},
+  {d:"geothermal",re:/geotherm/},
+  {d:"drilling",re:/drill/},
+  {d:"fintech",re:/fintech|payments|banking/},
+  {d:"b2b saas",re:/saas|b2b/},
+  {d:"llm infra",re:/llm infra|inference/},
+  {d:"battery",re:/batter|energy storage/},
+  {d:"drones",re:/drone|uav/},
+  {d:"autonomous driving",re:/autonomous driving|self.driving/},
+];
+const CITIES = ["Munich","Berlin","London","Zurich","Stuttgart","Lisbon","Vienna","Madrid","Warsaw","Augsburg","Stavanger"];
+const NEAR = {Munich:["Augsburg"],Berlin:[],Zurich:[],London:[],Stuttgart:[]};
+const STOP = new Set("a an the who with and or for in at of to would join our an early stage startup startups engineer engineers experience people person someone looking find me need want".split(" "));
+
+function parseQuery(q){
+  const s=" "+q.toLowerCase()+" ";
+  const f={roles:[],domains:[],loc:null,stage:null,avail:null,senior:null,kw:[]};
+  for(const r of ROLE_SYN) if(r.re.test(s)) f.roles.push(r);
+  for(const d of DOMAIN_SYN) if(d.re.test(s)) f.domains.push(d.d);
+  // "robotics" alone acts as a domain hint when no stronger domain is set
+  if(/robotic/.test(s) && !f.domains.some(d=>/robot|manipul|warehouse/.test(d)) && !f.roles.some(r=>r.fn==="robotics")) f.domains.push("robotics");
+  for(const c of CITIES) if(s.includes(c.toLowerCase())||(c==="Munich"&&s.includes("münchen"))) {f.loc=c;break;}
+  if(/early.stage|seed|startup|founding|pre.seed|series a/.test(s)) f.stage="early";
+  if(/available|open to (work|opportunit|new)|right now|actively|looking now/.test(s)) f.avail="open";
+  if(/senior|lead|head|staff|principal/.test(s)) f.senior=true;
+  const used=[...f.roles.map(r=>r.re),...DOMAIN_SYN.filter(d=>f.domains.includes(d.d)).map(d=>d.re)];
+  if(f.domains.includes("robotics")) used.push(/robotic/);
+  let rest=s; used.forEach(re=>{rest=rest.replace(new RegExp("\\S*(?:"+re.source+")\\S*","g")," ");});
+  f.kw = rest.replace(/[^a-z0-9äöüß+ ]/g," ").split(/\s+/).filter(w=>w.length>2&&!STOP.has(w)
+        &&!CITIES.some(c=>c.toLowerCase()===w)&&!/^(available|open|now|right|actively|relocate|senior|lead|head|staff|founding|seed|stage)$/.test(w));
+  return f;
+}
+
+function chipsHTML(f){
+  const c=[];
+  f.roles.forEach(r=>c.push(`<span class="chip">role = ${r.label}</span>`));
+  f.domains.forEach(d=>c.push(`<span class="chip">domain = ${d}</span>`));
+  if(f.stage) c.push(`<span class="chip">stage = early-stage</span>`);
+  if(f.loc) c.push(`<span class="chip">location = ${f.loc} (or open to relocate)</span>`);
+  if(f.senior) c.push(`<span class="chip">seniority = senior</span>`);
+  if(f.avail) c.push(`<span class="chip">availability = open now</span>`);
+  f.kw.forEach(k=>c.push(`<span class="chip kw">keyword: ${k}</span>`));
+  return c.length? `<span class="lbl">How I read your query:</span>`+c.join("") : "";
+}
+
+// ---------- Ranking ----------
+function rank(f){
+  const out=[];
+  for(const p of PEOPLE){
+    let fit=0; const why=[];
+    const hay=(p.t+" "+p.c+" "+p.dom.join(" ")+" "+p.sk.join(" ")).toLowerCase();
+    // role
+    if(f.roles.length){
+      const direct=f.roles.find(r=>r.fn===p.fn);
+      const adjacent=f.roles.find(r=>r.re.test(" "+hay+" "));
+      if(direct){fit+=35;why.push(p.t);} else if(adjacent){fit+=18;why.push(p.t+" with "+r_skill(p,adjacent.re));} else continue;
+    }
+    // domain
+    if(f.domains.length){
+      const exact=p.dom.find(x=>f.domains.includes(x));
+      const near=p.dom.find(x=>f.domains.some(d=>x.includes(d)||d.includes(x)));
+      if(exact){fit+=30;why.push(exact+" background at "+p.c);}
+      else if(near){fit+=18;why.push(near+" background at "+p.c);} else fit-=5;
+    }
+    // location
+    if(f.loc){
+      if(p.loc===f.loc){fit+=15;why.push("based in "+p.loc);}
+      else if((NEAR[f.loc]||[]).includes(p.loc)){fit+=10;why.push(p.loc+", near "+f.loc);}
+      else if(p.rel){fit+=6;why.push("in "+p.loc+", open to relocate");}
+      else fit-=10;
+    }
+    // stage
+    if(f.stage){ if(p.st==="early"){fit+=10;why.push("wants early-stage");} else if(p.st==="late") fit-=10; }
+    if(f.senior && /senior|lead|head|staff|founder/i.test(p.t)) fit+=5;
+    if(f.avail && p.av==="not") fit-=20;
+    if(fit<25) continue;
+    // keywords
+    const kwHits=f.kw.filter(k=>hay.includes(k));
+    fit+=kwHits.length*5;
+    if(!f.roles.length && !f.domains.length && f.kw.length && !kwHits.length) continue;
+    // founder feedback learns: 1 = liked, 3 = passed
+    let fb=0; if(p.rt){fb = p.rt[1]===1?6:p.rt[1]===2?2:-8;}
+    const total = fit + p.score*0.25 + fb;
+    out.push({p,fit,total,why,kwHits});
+  }
+  return out.sort((a,b)=>b.total-a.total||a.p.n.localeCompare(b.p.n));
+}
+function r_skill(p,re){return p.sk.find(s=>re.test(" "+s+" "))||p.dom[0];}
+function availLabel(p){return p.av==="open"?"Open to opportunities":p.av==="conversation"?"In conversation":"Not looking";}
+function availClass(p){return p.av==="open"?"avail-open":p.av==="conversation"?"avail-conversation":"avail-not";}
+function whyLine(r){
+  const p=r.p; const top=sigText(p)[0];
+  let s=`<b>Why:</b> ${r.why.join(", ")}.`;
+  if(top && p.score>=20) s+=` <b>Timing:</b> ${lc1(top)}.`;
+  if(p.rt) s+=` <b>Founder rating:</b> ${p.rt[0]} rated ${p.rt[1]} (${["","intro please","maybe later","not a fit"][p.rt[1]]}).`;
+  return s;
+}
+const lc1=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function cardHTML(r){
+  const p=r.p;
+  return `<div class="card">
+    <div><h3>${esc(p.n)}</h3>
+      <div class="sub">${esc(p.t)} · ${esc(p.c)} · ${esc(p.loc)}${p.rel?" (will relocate)":""} · <span class="${availClass(p)}">${availLabel(p)}</span></div>
+      <div class="why">${whyLine(r)}</div>${p.av==="not"?`<div class="sig">Shown because they fit and that can change. Not looking means they are left out of founder updates.</div>`:""}
+      <div class="tags">${p.sk.map(s=>`<span class="tag">${esc(s)}</span>`).join("")}<span class="tag">warm path: ${p.conn}</span><span class="tag">last touch ${p.last}d ago</span></div>
+    </div>
+    <div class="score"><div class="n">${p.score}</div><div class="l">openness</div><div class="bar"><i style="width:${p.score}%"></i></div><div class="l" style="margin-top:6px">fit ${Math.max(0,Math.round(r.fit))}</div></div>
+  </div>`;
+}
+
+// ---------- Search tab ----------
+const EXAMPLES=[
+  "Computer vision engineers with industrial robotics experience who would join an early-stage startup in Munich",
+  "Senior drilling engineer for geothermal, Munich",
+  "Founding AE for a B2B SaaS startup in Berlin, available now",
+  "Robotics researcher open to relocate to Zurich",
+];
+function runSearch(q){
+  const f=parseQuery(q);
+  document.getElementById("read").innerHTML=chipsHTML(f);
+  const t0=performance.now();
+  const res=rank(f).slice(0,10);
+  const ms=(performance.now()-t0).toFixed(1);
+  document.getElementById("meta").textContent= q.trim()? `${res.length} of ${PEOPLE.length} profiles shown, ranked by fit + openness + founder feedback (${ms} ms)` : "";
+  document.getElementById("results").innerHTML= res.length? res.map(cardHTML).join("") : (q.trim()?`<div class="empty">No match. Try fewer words.</div>`:"");
+  return res;
+}
+
+// ---------- Signals tab ----------
+let sortKey="score", sortDir=-1;
+function renderSignals(){
+  const cols=[["n","Name"],["t","Role"],["loc","Location"],["av","Availability"],["score","Openness"],["last","Last touch"],["conn","Warm path"]];
+  const rows=PEOPLE.slice().sort((a,b)=>{const x=a[sortKey],y=b[sortKey];return (x>y?1:x<y?-1:0)*sortDir;});
+  const head="<tr>"+cols.map(([k,l])=>`<th data-k="${k}">${l}${sortKey===k?(sortDir<0?" ↓":" ↑"):""}</th>`).join("")+"<th>Signals</th></tr>";
+  const body=rows.map(p=>`<tr><td><b>${esc(p.n)}</b></td><td>${esc(p.t)}<span class="sig">${esc(p.c)}</span></td><td>${p.loc}</td><td class="${availClass(p)}">${availLabel(p)}</td><td><b>${p.score}</b><div class="bar" style="width:60px"><i style="width:${p.score}%"></i></div></td><td>${p.last}d</td><td>${p.conn}</td><td>${sigText(p).map(s=>`<span class="sig">${esc(s)}</span>`).join("")||'<span class="sig">none</span>'}</td></tr>`).join("");
+  const tb=document.getElementById("sigtable"); tb.innerHTML=head+body;
+  tb.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(sortKey===k) sortDir*=-1; else {sortKey=k; sortDir=(k==="score")?-1:1;} renderSignals();});
+}
+
+// ---------- Founder update tab ----------
+const ROLES=[
+  {co:"Krallo Robotics",founder:"Svenja",role:"Senior Perception / CV Engineer",q:"computer vision engineer industrial robotics early-stage Munich"},
+  {co:"Tiefbohr Energy",founder:"Matthias",role:"Lead Drilling Engineer (geothermal)",q:"drilling engineer geothermal early-stage Munich"},
+  {co:"Lumen Ledger",founder:"Ana",role:"Founding Account Executive",q:"founding sales b2b saas fintech early-stage Berlin"},
+];
+function digest(i){
+  const R=ROLES[i]; const f=parseQuery(R.q); f.avail="open";
+  document.getElementById("digestRead").innerHTML=chipsHTML(f).replace("How I read your query:","Saved search for this role:");
+  const all=rank(f).filter(r=>r.p.av!=="not");
+  const rated=all.filter(r=>r.p.rt&&r.p.rt[0]===R.co);
+  const picks=all.filter(r=>!(r.p.rt&&r.p.rt[0]===R.co)).slice(0,5);
+  const wk=`Week of ${TODAY.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}`;
+  let t=`Hi ${R.founder},\n\nYour weekly talent update for ${R.role} at ${R.co}. ${wk}.\n${picks.length} people who fit and look movable right now:\n\n`;
+  picks.forEach((r,k)=>{const p=r.p; const sig=sigText(p)[0]||"no recent signal";
+    t+=`${k+1}. ${p.n}, ${p.t} at ${p.c} (${p.loc}${p.rel&&p.loc!==f.loc?", will relocate":""})\n`;
+    t+=`   Why: ${r.why.slice(1).join(", ")||r.why.join(", ")}.\n`;
+    t+=`   Timing: ${availLabel(p).toLowerCase()}, ${lc1(sig)}. Openness ${p.score}/100.\n`;
+    t+=`   Warm path: ${p.conn} knows them (last touch ${p.last} days ago).\n`;
+    t+="\n";});
+  if(rated.length) t+=`Not repeated: ${rated.map(r=>r.p.n+(r.p.rt[1]===1?" (intro already in progress)":" (you rated "+r.p.rt[1]+")")).join(", ")}.\n\n`;
+  t+=`Reply with a number per person:\n1 = intro please, 2 = maybe later, 3 = not a fit.\nExample: "1: 1, 2: 3, 3: 2"\n\nYour ratings train next week's list. Anyone rated 3 won't show again for this role.\n\nPlatform team`;
+  document.getElementById("digest").textContent=t;
+  return {text:t,picks};
+}
+
+// ---------- Wiring ----------
+function init(){
+  const q=document.getElementById("q");
+  const ex=document.getElementById("examples");
+  EXAMPLES.forEach((e,i)=>{const b=document.createElement("button"); b.textContent=i===0?"Try: "+e:e; b.onclick=()=>{q.value=e;runSearch(e);}; ex.appendChild(b);});
+  document.getElementById("go").onclick=()=>runSearch(q.value);
+  q.addEventListener("keydown",e=>{if(e.key==="Enter") runSearch(q.value);});
+  document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+    ["search","signals","digest"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
+  });
+  const sel=document.getElementById("role");
+  ROLES.forEach((r,i)=>{const o=document.createElement("option"); o.value=i; o.textContent=`${r.co}: ${r.role}`; sel.appendChild(o);});
+  sel.onchange=()=>digest(+sel.value);
+  document.getElementById("copy").onclick=()=>{
+    const txt=document.getElementById("digest").textContent; const msg=document.getElementById("copied");
+    const ok=()=>{msg.textContent="Copied."; setTimeout(()=>msg.textContent="",1500);};
+    if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(txt).then(ok,fallback); else fallback();
+    function fallback(){const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");ok();}catch(e){msg.textContent="Select the text and copy.";} ta.remove();}
+  };
+  document.getElementById("themeBtn").onclick=()=>{
+    const r=document.documentElement; const dark=r.dataset.theme? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    r.dataset.theme=dark?"light":"dark";
+  };
+  renderSignals(); digest(0);
+  q.value=EXAMPLES[0]; runSearch(EXAMPLES[0]);
+}
+if(typeof window!=="undefined" && document.getElementById("q")) init();
+</script>
+</body>
+</html>

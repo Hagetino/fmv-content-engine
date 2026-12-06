@@ -5,3 +5,4 @@ interviews/
 analytics/
 *.log
 __pycache__/
+case-site/.vercel
