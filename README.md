@@ -58,7 +58,7 @@ It copies the master contact database I run at i5growth: one deduplicated master
 
 ## What's deliberately not automated
 
-Posting, sending connection requests and commenting. LinkedIn's User Agreement prohibits bots and automated activity, an investor's account is the brand, and one off-tone comment on a founder's funding post costs more trust than many good ones earn. `comments.py` documents an optional prefill mode, where the browser types the comment and Max clicks Post.
+Posting and commenting. Connection requests are the one exception: the queue is built automatically and, if Max switches it on, sent by a tool at a human pace (about 100 a week, inside LinkedIn's invite limit, paused on any warning, no automated follow-ups). That carries some account risk, because LinkedIn's User Agreement prohibits automated activity, so it's capped and his call. For everything else: an investor's account is the brand, and one off-tone comment on a founder's funding post costs more trust than many good ones earn. `comments.py` documents an optional prefill mode, where the browser types the comment and Max clicks Post.
 
 ## Tools used
 

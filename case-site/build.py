@@ -144,7 +144,19 @@ PART2 = f"""
 <li><strong>Distribution.</strong> 20 minutes of comments a day on founders' and co-investors' posts, plus about 100 targeted connects a week, warm intros first. <span class="why">Posts only reach his own network, so growing the right network is the lever.</span></li>
 <li><strong>Measure founders, not likes.</strong> Founder and researcher comments and DMs, inbound pitches tagged "source: Max content" in Attio, warm intros made.</li>
 </ul>
-
+</div>
+<div class="prose">
+<h3>Connection strategy: automated queue, paced sending</h3>
+<p>Every post only reaches Max's own network, so the network is the lever. A bigger, more relevant network means more views, and a profile that founders and co-investors already see in their feed reads as more credible.</p>
+<ul>
+<li><strong>Find everyone relevant, automatically.</strong> The engine builds the target list from the network database: scientist-founders, CTOs, PhDs and spinout teams in semis and compute, aerospace and techbio, tech-transfer offices, co-investors and ecosystem builders. It scores them, removes anyone already connected, and puts warm paths first.</li>
+<li><strong>A personal note for each.</strong> Under 200 characters, in Max's voice, naming something specific (their round, paper or talk). Max approves the week's batch in one go in Slack.</li>
+<li><strong>Sent automatically, at a human pace.</strong> A sending tool spreads about 100 requests a week over working hours, inside LinkedIn's weekly invite limit, and logs every accept in Attio. Each new connection gets his next post in their feed.</li>
+<li><strong>Guard rails.</strong> Pause at once on any LinkedIn warning, keep the acceptance rate above about 40% by cutting segments that don't accept, and never send automated follow-up messages. Conversations stay human.</li>
+</ul>
+<p class="why"><strong>The trade-off, openly:</strong> LinkedIn's User Agreement prohibits automated activity, so this carries some risk for Max's account. That's why sending is capped and paced, the target list is narrow rather than "everyone", and Max decides whether to switch it on. The manual fallback is the same queue sent by Max or an assistant in about 10 minutes a day.</p>
+</div>
+<div class="prose">
 <h2>How we captured Max's voice</h2>
 <p>I collected everything Max has published in his own name: his Skycore and Fund II posts, his comment replies and his interview quotes in Tech.eu. FMV company posts that quote him were left out, because the comms team writes those. The engine measures this text in plain code, and Claude names his rhetorical moves.</p>
 </div>
@@ -163,10 +175,10 @@ PART2 = f"""
 </div>
 <div class="flow">
 <div class="row"><div class="lbl">Content, every week (Slack is the front door)</div><span class="step">Research startup news</span><span class="ar">→</span><span class="step">Brief with 5 ideas</span><span class="ar">→</span><span class="step h">Max picks 2 and adds an opinion</span><span class="ar">→</span><span class="step">Draft in his voice</span><span class="ar">→</span><span class="step">Two judges, revise, keep the best</span><span class="ar">→</span><span class="step h">Max approves in Slack</span><span class="ar">→</span><span class="step">LinkedIn scheduler</span><div class="back">His edits, judge critiques and monthly analytics <b>→ rules the next run reads first</b></div></div>
-<div class="row"><div class="lbl">Network, every week (Attio is the system of record)</div><span class="step">Ecosystem records in Attio</span><span class="ar">→</span><span class="step">Who on the team knows whom (Groovin and LinkedIn exports)</span><span class="ar">→</span><span class="step">Queue of 100, warm intros first</span><span class="ar">→</span><span class="step h">Sent by a person</span><div class="back">Acceptance and conversation rates <b>→ re-weight the next 100 slots</b></div></div>
+<div class="row"><div class="lbl">Network, every week (Attio is the system of record)</div><span class="step">Ecosystem records in Attio</span><span class="ar">→</span><span class="step">Who on the team knows whom (Groovin and LinkedIn exports)</span><span class="ar">→</span><span class="step">Queue of 100, warm intros first</span><span class="ar">→</span><span class="step h">Max approves the batch</span><span class="ar">→</span><span class="step">Sent at a human pace</span><div class="back">Acceptance and conversation rates <b>→ re-weight the next 100 slots</b></div></div>
 <div class="row"><div class="lbl">Comments, every day</div><span class="step">Posts worth answering</span><span class="ar">→</span><span class="step">3 options in his voice, or "skip"</span><span class="ar">→</span><span class="step h">Max posts</span></div>
 </div>
-<p class="note">Highlighted steps are human. Nothing posts, sends or comments on its own. Max spends about 30 minutes a week, plus his daily comments. Full automation of comments is possible but deliberately off: LinkedIn's User Agreement bans automated activity, and one off-tone comment on a founder's round costs more trust than a hundred good ones earn.</p>
+<p class="note">Highlighted steps are human. Nothing posts or comments on its own. Connection requests are the one automated step: capped, paced and approved by Max each week. Max spends about 30 minutes a week, plus his daily comments. Full automation of comments is possible but deliberately off: LinkedIn's User Agreement bans automated activity, and one off-tone comment on a founder's round costs more trust than a hundred good ones earn.</p>
 <div class="prose">
 <p>The network design copies the master contact database I run at i5growth: one deduplicated list, a per-teammate "LinkedIn Network" tag built from each person's LinkedIn export, campaigns per teammate, and checks that stop duplicates before import. At FMV it turns cold outreach into warm intros, stops two partners messaging the same founder, and makes the network an asset of the firm.</p>
 <p>The improvement loop ran three times on 6 December. The best drafts scored 7.1 to 7.3 out of 10. First drafts didn't improve yet (6.95 → 6.50 → 6.39): three posts per run is noise, and run 3 used a stricter judge. The next step is a fixed set of 10 test ideas and a frozen judge. <a href="branding.html#the-engine">Details and the unedited outputs</a>.</p>

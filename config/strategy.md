@@ -40,7 +40,7 @@ never physics for its own sake. Physics is the lens, the startup ecosystem is th
 ## Cadence and distribution
 3 posts a week to start (Tue/Wed/Thu mornings CET), 5 after 8 weeks if output holds.
 20 min of comments a day on posts from founders, spinouts, co-investors and ecosystem builders.
-~100 targeted connection requests a week from the network database (network.py), warmest first.
+~100 targeted connection requests a week from the network database (network.py), warmest first. Max approves the weekly batch; a sending tool sends them at a human pace inside LinkedIn's invite limit, pauses on any warning, never sends automated follow-ups. Manual fallback: same queue sent by hand.
 Ecosystem moments: post around Slush, Bits & Pretzels, Hello Tomorrow, SPRIND challenges, Napkin release.
 
 ## Team voices and funnel (added 6 Dec, from a B2B "team as media" playbook)
