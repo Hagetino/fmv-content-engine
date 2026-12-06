@@ -82,7 +82,7 @@ pre#digest{white-space:pre-wrap;background:var(--surface);border:1px solid var(-
       <button class="theme" id="themeBtn">Theme</button>
     </div>
   </header>
-  <p class="note">Offline prototype. Query parsing, "why this match" lines and digest wording are rule-based here. In production these would be Claude calls on top of an Attio sync with hybrid (keyword + vector) search.</p>
+  <p class="note">Offline prototype. Query parsing, "why this match" lines and digest wording are rule-based here. In production these are Claude calls querying Attio directly (prompts on GitHub); a vector index only if the pool outgrows that.</p>
 
   <nav>
     <button data-tab="search" class="on">Search</button>
@@ -114,7 +114,7 @@ pre#digest{white-space:pre-wrap;background:var(--surface);border:1px solid var(-
       <button class="btn" id="copy">Copy text</button>
       <span class="meta" id="copied" style="margin:0"></span>
     </div>
-    <p class="note">Weekly, same weekday, per open role. Skipped: people marked "not looking" (they still show in search), people this founder already rated, and anyone shown in the last 4 weeks. Platform checks the draft before it goes out.</p>
+    <p class="note">Weekly, same weekday, per open role. Skipped: people marked "not looking" (they still show in search), people this founder already rated, and anyone shown in the last 4 weeks. Anyone who has not agreed to be shown appears as an anonymised profile. Platform checks the draft before it goes out.</p>
     <div class="read" id="digestRead"></div>
     <pre id="digest"></pre>
   </section>
@@ -126,15 +126,15 @@ const TODAY = new Date("2026-12-06");
 // fn: function key. dom: domain tags. sk: skills. loc: city. rel: open to relocate. st: stage pref (early|any|late)
 // av: open | conversation | not. sig: [signalKey, ageDays]. last: days since last interaction. conn: team member. rt: founder rating [company, 1-3]
 const PEOPLE = [
- {n:"Lena Marquardt",t:"Senior Computer Vision Engineer",c:"Halvor Automation",fn:"cv",dom:["industrial robotics","manufacturing"],sk:["pytorch","6d pose estimation","bin picking","ros2"],loc:"Munich",rel:false,st:"early",av:"open",sig:[["said_open",12],["tenure",0],["event",20]],last:12,conn:"Jonas",rt:null},
+ {n:"Lena Marquardt",t:"Senior Computer Vision Engineer",c:"Halvor Automation",fn:"cv",dom:["industrial robotics","manufacturing"],sk:["pytorch","6d pose estimation","bin picking","ros2"],loc:"Munich",rel:false,st:"early",av:"conversation",sig:[["said_open",12],["tenure",0],["event",20]],last:12,conn:"Jonas",rt:null},
  {n:"Tobias Rehn",t:"Perception Engineer",c:"Kestrel Mobile Robots",fn:"cv",dom:["industrial robotics","warehouse automation"],sk:["slam","point clouds","c++","ros2"],loc:"Munich",rel:false,st:"early",av:"conversation",sig:[["layoffs",40],["reply",9]],last:9,conn:"Mira",rt:["Krallo Robotics",1]},
  {n:"Aiko Brandt",t:"Machine Vision Lead",c:"Feldmann Industrietechnik",fn:"cv",dom:["industrial robotics","quality inspection"],sk:["defect detection","halcon","pytorch","edge deployment"],loc:"Stuttgart",rel:true,st:"any",av:"open",sig:[["open_to_work",18],["colleagues_left",50]],last:30,conn:"Jonas",rt:null},
  {n:"Mateo Quiroga",t:"Computer Vision Researcher",c:"TU Munich (postdoc)",fn:"research",dom:["robotics","manipulation"],sk:["grasp learning","diffusion policies","pytorch"],loc:"Munich",rel:false,st:"early",av:"open",sig:[["said_open",30],["jobboard",25]],last:25,conn:"Clara",rt:null},
  {n:"Sven Ohlsen",t:"Staff CV Engineer",c:"Autonomous Trucks GmbH",fn:"cv",dom:["autonomous driving"],sk:["3d detection","lidar","tensorrt"],loc:"Munich",rel:false,st:"late",av:"not",sig:[["not_looking",20],["tenure",0]],last:20,conn:"Mira",rt:null},
- {n:"Priya Natarajan",t:"Robotics Software Engineer",c:"Orbis Fulfilment",fn:"robotics",dom:["industrial robotics","warehouse automation"],sk:["motion planning","ros2","c++","computer vision"],loc:"Berlin",rel:true,st:"early",av:"open",sig:[["company_trouble",35],["reply",14]],last:14,conn:"Jonas",rt:null},
+ {optin:true,n:"Priya Natarajan",t:"Robotics Software Engineer",c:"Orbis Fulfilment",fn:"robotics",dom:["industrial robotics","warehouse automation"],sk:["motion planning","ros2","c++","computer vision"],loc:"Berlin",rel:true,st:"early",av:"open",sig:[["company_trouble",35],["reply",14]],last:14,conn:"Jonas",rt:null},
  {n:"Felix Hartung",t:"Embedded Vision Engineer",c:"Sensora Systems",fn:"cv",dom:["industrial robotics","embedded"],sk:["fpga","camera pipelines","opencv","c++"],loc:"Munich",rel:false,st:"early",av:"open",sig:[["advisor_title",10]],last:60,conn:"Clara",rt:null},
  {n:"Ines Carvalho",t:"ML Engineer, Vision",c:"Lisbon Retail AI",fn:"cv",dom:["retail","video analytics"],sk:["pytorch","tracking","mlops"],loc:"Lisbon",rel:true,st:"early",av:"open",sig:[["jobboard",8],["newsletter",15]],last:15,conn:"Mira",rt:null},
- {n:"Jakob Steiner",t:"Head of Robotics",c:"Alpenarm (dissolved)",fn:"robotics",dom:["industrial robotics","manipulation"],sk:["team lead","hardware-software integration","ros2"],loc:"Zurich",rel:true,st:"early",av:"open",sig:[["dissolved",21],["said_open",15]],last:15,conn:"Jonas",rt:["Krallo Robotics",2]},
+ {optin:true,n:"Jakob Steiner",t:"Head of Robotics",c:"Alpenarm (dissolved)",fn:"robotics",dom:["industrial robotics","manipulation"],sk:["team lead","hardware-software integration","ros2"],loc:"Zurich",rel:true,st:"early",av:"open",sig:[["dissolved",21],["said_open",15]],last:15,conn:"Jonas",rt:["Krallo Robotics",2]},
  {n:"Hannah Vogt",t:"Robotics Engineer",c:"Kuhlmann Robotics",fn:"robotics",dom:["industrial robotics"],sk:["kinematics","plc","python"],loc:"Augsburg",rel:true,st:"any",av:"not",sig:[["tenure",0]],last:200,conn:"Clara",rt:null},
  {n:"Daniel Mwangi",t:"Senior ML Engineer",c:"Fintrail",fn:"ml",dom:["fintech"],sk:["llm","ranking","python","pytorch"],loc:"Berlin",rel:false,st:"early",av:"open",sig:[["open_to_work",6],["event",10]],last:10,conn:"Mira",rt:null},
  {n:"Clara Weidinger",t:"LLM Infrastructure Engineer",c:"Nordlicht AI",fn:"ml",dom:["llm infra"],sk:["inference","cuda","kubernetes"],loc:"Berlin",rel:false,st:"early",av:"conversation",sig:[["manager_left",30],["reply",5]],last:5,conn:"Jonas",rt:null},
@@ -144,12 +144,12 @@ const PEOPLE = [
  {n:"Yara Haddad",t:"Electronics Lead",c:"Skylift Drones",fn:"hardware",dom:["drones","aerospace"],sk:["pcb design","power electronics","embedded c"],loc:"Munich",rel:false,st:"early",av:"conversation",sig:[["vesting",0],["reply",20]],last:20,conn:"Clara",rt:null},
  {n:"Oskar Nilsen",t:"Mechanical Design Engineer",c:"Fjord Robotics",fn:"hardware",dom:["industrial robotics","grippers"],sk:["cad","solidworks","dfm"],loc:"Berlin",rel:true,st:"early",av:"open",sig:[["acquired",60]],last:90,conn:"Mira",rt:null},
  {n:"Elena Petrova",t:"Firmware Engineer",c:"Quantix Sensors",fn:"hardware",dom:["sensors","iot"],sk:["rust","embedded c","rtos"],loc:"Zurich",rel:false,st:"any",av:"not",sig:[],last:150,conn:"Jonas",rt:null},
- {n:"Thomas Gruber",t:"Senior Drilling Engineer",c:"Ostalpen Energie",fn:"drilling",dom:["geothermal","drilling"],sk:["directional drilling","well design","hpht"],loc:"Munich",rel:false,st:"early",av:"open",sig:[["said_open",25],["tenure",0]],last:25,conn:"Clara",rt:["Tiefbohr Energy",1]},
+ {optin:true,n:"Thomas Gruber",t:"Senior Drilling Engineer",c:"Ostalpen Energie",fn:"drilling",dom:["geothermal","drilling"],sk:["directional drilling","well design","hpht"],loc:"Munich",rel:false,st:"early",av:"open",sig:[["said_open",25],["tenure",0]],last:25,conn:"Clara",rt:["Tiefbohr Energy",1]},
  {n:"Kari Haugen",t:"Drilling Superintendent",c:"North Sea Offshore",fn:"drilling",dom:["oil and gas","drilling"],sk:["well control","rig operations","hse"],loc:"Stavanger",rel:true,st:"any",av:"open",sig:[["layoffs",20],["open_to_work",14]],last:30,conn:"Jonas",rt:null},
  {n:"Benedikt Raab",t:"Geothermal Reservoir Engineer",c:"Erdwärme Bayern",fn:"drilling",dom:["geothermal","subsurface"],sk:["reservoir modelling","petrel","python"],loc:"Munich",rel:false,st:"early",av:"conversation",sig:[["reply",7],["event",18]],last:7,conn:"Mira",rt:null},
  {n:"Lucia Fernández",t:"Drilling Data Scientist",c:"Petrosur",fn:"drilling",dom:["drilling","oil and gas"],sk:["rate of penetration models","python","time series"],loc:"Madrid",rel:true,st:"early",av:"open",sig:[["jobboard",5],["newsletter",9]],last:9,conn:"Clara",rt:null},
  {n:"Andreas Kofler",t:"Well Engineer",c:"Alpine Geo",fn:"drilling",dom:["geothermal","drilling"],sk:["casing design","cementing"],loc:"Zurich",rel:false,st:"any",av:"not",sig:[["not_looking",80]],last:80,conn:"Jonas",rt:null},
- {n:"Marie Dubois",t:"Founding Account Executive",c:"Stackwise (acquired)",fn:"gtm",dom:["b2b saas","devtools"],sk:["enterprise sales","founder-led sales handover","meddic"],loc:"Berlin",rel:false,st:"early",av:"open",sig:[["acquired",45],["said_open",10]],last:10,conn:"Mira",rt:["Lumen Ledger",1]},
+ {optin:true,n:"Marie Dubois",t:"Founding Account Executive",c:"Stackwise (acquired)",fn:"gtm",dom:["b2b saas","devtools"],sk:["enterprise sales","founder-led sales handover","meddic"],loc:"Berlin",rel:false,st:"early",av:"open",sig:[["acquired",45],["said_open",10]],last:10,conn:"Mira",rt:["Lumen Ledger",1]},
  {n:"Jonathan Pike",t:"Head of Sales DACH",c:"Cloudmetric",fn:"gtm",dom:["b2b saas","fintech"],sk:["team building","enterprise sales","german"],loc:"Munich",rel:false,st:"any",av:"conversation",sig:[["manager_left",25],["tenure",0]],last:25,conn:"Jonas",rt:null},
  {n:"Nadia Rahimi",t:"Growth Marketing Lead",c:"Parcelpoint",fn:"gtm",dom:["marketplaces","b2c"],sk:["paid acquisition","lifecycle","sql"],loc:"Berlin",rel:false,st:"early",av:"open",sig:[["open_to_work",3]],last:40,conn:"Clara",rt:null},
  {n:"Ole Sørensen",t:"Industrial Sales Engineer",c:"Danfab Automation",fn:"gtm",dom:["industrial robotics","manufacturing"],sk:["technical sales","oem partnerships","german"],loc:"Munich",rel:true,st:"early",av:"open",sig:[["reply",12],["event",12]],last:12,conn:"Mira",rt:null},
@@ -158,7 +158,7 @@ const PEOPLE = [
  {n:"Wei Zhang",t:"Robot Learning Engineer",c:"Graspwise",fn:"robotics",dom:["robotics","manipulation","industrial robotics"],sk:["imitation learning","computer vision","pytorch"],loc:"London",rel:true,st:"early",av:"open",sig:[["said_open",8],["colleagues_left",30]],last:8,conn:"Mira",rt:null},
  {n:"Julia Hoffmann",t:"Product Manager, Robotics",c:"Kestrel Mobile Robots",fn:"product",dom:["industrial robotics","warehouse automation"],sk:["roadmapping","customer discovery"],loc:"Munich",rel:false,st:"early",av:"conversation",sig:[["layoffs",40],["reply",18]],last:18,conn:"Jonas",rt:null},
  {n:"Arjun Mehta",t:"Senior Product Manager",c:"Paylane",fn:"product",dom:["fintech","payments"],sk:["api products","pricing"],loc:"Berlin",rel:false,st:"any",av:"open",sig:[["jobboard",30]],last:60,conn:"Clara",rt:null},
- {n:"Lars Becker",t:"Founder (startup wound down)",c:"Visiontrack (dissolved)",fn:"cv",dom:["industrial robotics","quality inspection"],sk:["computer vision","founder","hiring"],loc:"Munich",rel:false,st:"early",av:"open",sig:[["dissolved",35],["said_open",14],["event",14]],last:14,conn:"Clara",rt:null},
+ {optin:true,n:"Lars Becker",t:"Founder (startup wound down)",c:"Visiontrack (dissolved)",fn:"cv",dom:["industrial robotics","quality inspection"],sk:["computer vision","founder","hiring"],loc:"Munich",rel:false,st:"early",av:"open",sig:[["dissolved",35],["said_open",14],["event",14]],last:14,conn:"Clara",rt:null},
  {n:"Emma Kowalczyk",t:"Data Engineer",c:"Freightly",fn:"ml",dom:["logistics"],sk:["dbt","spark","airflow"],loc:"Warsaw",rel:true,st:"early",av:"open",sig:[["newsletter",6]],last:6,conn:"Mira",rt:null},
  {n:"Gabriel Laurent",t:"Computer Vision Engineer",c:"Optiq Medical",fn:"cv",dom:["medical imaging"],sk:["segmentation","pytorch","onnx"],loc:"Zurich",rel:true,st:"early",av:"conversation",sig:[["manager_left",15],["reply",10]],last:10,conn:"Jonas",rt:null},
  {n:"Fatima El-Amin",t:"Robotics Researcher",c:"ETH Zurich (PhD, finishing)",fn:"research",dom:["robotics","legged robots"],sk:["reinforcement learning","sim2real","isaac sim"],loc:"Zurich",rel:true,st:"early",av:"open",sig:[["jobboard",14],["event",30]],last:30,conn:"Clara",rt:null},
@@ -370,14 +370,19 @@ function digest(i){
   const picks=all.filter(r=>!(r.p.rt&&r.p.rt[0]===R.co)).slice(0,5);
   const wk=`Week of ${TODAY.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}`;
   let t=`Hi ${R.founder},\n\nYour weekly talent update for ${R.role} at ${R.co}. ${wk}.\n${picks.length} people who fit and look movable right now:\n\n`;
-  picks.forEach((r,k)=>{const p=r.p; const sig=sigText(p)[0]||"no recent signal";
-    t+=`${k+1}. ${p.n}, ${p.t} at ${p.c} (${p.loc}${p.rel&&p.loc!==f.loc?", will relocate":""})\n`;
-    t+=`   Why: ${r.why.slice(1).join(", ")||r.why.join(", ")}.\n`;
-    t+=`   Timing: ${availLabel(p).toLowerCase()}, ${lc1(sig)}. Openness ${p.score}/100.\n`;
+  let anon=0;
+  picks.forEach((r,k)=>{const p=r.p;
+    const band=p.score>=60?"open now":p.score>=35?"movable within 3 months":"worth a conversation";
+    if(p.optin){
+      t+=`${k+1}. ${p.n}, ${p.t} at ${p.c} (${p.loc}${p.rel&&p.loc!==f.loc?", will relocate":""}) · agreed to be shown\n`;
+    } else {
+      t+=`${k+1}. Profile ${String.fromCharCode(65+anon++)}: ${p.t.replace(/,.*$/,"")}, ${p.dom[0]} background (${p.loc}${p.rel&&p.loc!==f.loc?", will relocate":""})\n`;
+    }
+    t+=`   Why: ${p.sk.slice(0,3).join(", ")}${p.st==="early"?", wants early-stage":""}.\n`;
+    t+=`   Timing: ${band}.\n`;
     t+=`   Warm path: ${p.conn} knows them (last touch ${p.last} days ago).\n`;
     t+="\n";});
-  if(rated.length) t+=`Not repeated: ${rated.map(r=>r.p.n+(r.p.rt[1]===1?" (intro already in progress)":" (you rated "+r.p.rt[1]+")")).join(", ")}.\n\n`;
-  t+=`Reply with a number per person:\n1 = intro please, 2 = maybe later, 3 = not a fit.\nExample: "1: 1, 2: 3, 3: 2"\n\nYour ratings train next week's list. Anyone rated 3 won't show again for this role.\n\nPlatform team`;
+  t+=`Reply per profile 1 / 2 / 3 (1 = intro please, 2 = maybe later, 3 = not a fit).\nA 1 means FMV asks the person first; you get the name and contact only after their yes.\nYour ratings train next week's list.\n\nPlatform team`;
   document.getElementById("digest").textContent=t;
   return {text:t,picks};
 }

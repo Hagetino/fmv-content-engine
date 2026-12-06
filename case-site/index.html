@@ -318,7 +318,7 @@
 </div>
 
 <div class="prose"><h2>The one-page concept</h2>
-<p>Four loops around one record. Each runs on a schedule, feeds the next, and gets better with every run: the talent flywheel from your brief.</p></div>
+<p>Four loops around one record; each feeds the next: the talent flywheel.</p></div>
 <figure class="tp-diagram" aria-label="Four loops around one Attio talent profile">
 <svg viewBox="0 0 820 500" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" font-size="13" fill="#000">
 <defs>
@@ -376,20 +376,21 @@
 <p class="note" style="margin-top:0"><span class="tp-swipe">Swipe the diagram sideways. </span>Purple: the flywheel, where each loop's output is the next loop's input. Black: every loop reads from and writes to the same record.</p>
 <div class="tp-one">
 <div><span class="k">1 · Priorities<i>what first, why</i></span><div>
-<p><strong>① One intake, no manual hand-offs (capture loop).</strong> Of the six sources in the brief, four still need someone to act: the browser extension, tagging a bot in Slack, asking Claude before a campaign, and referrals, which have no path at all. Everything downstream depends on one clean, deduplicated record. In-person meetings, which nothing syncs today, get a voice memo instead of a typed note (the pocket CRM below).</p>
-<p><strong>② An openness score from tracked signals (signal loop).</strong> "Who is open right now" is the input for the founder list, and good people rarely post "open to work".</p>
-<p><strong>③ The founder update (founder loop).</strong> It is the only part founders see, and their ratings are what teach the system.</p>
-<p class="why">Search follows from these. Once profiles are clean and tagged, Claude can query Attio directly, so it needs no project of its own.</p></div></div>
+<p><strong>① One intake, no manual hand-offs.</strong> Four of the six sources still need someone to act (extension, Slack bot tag, campaign check, referrals with no path). Everything downstream depends on one clean record.</p>
+<p><strong>② An openness score from tracked signals.</strong> Good people rarely post "open to work"; the founder list depends on knowing who is.</p>
+<p><strong>③ The founder update.</strong> The only part founders see; their ratings teach the system. <span class="why">Search then comes almost free: Claude queries clean, tagged profiles in Attio directly.</span></p></div></div>
 <div><span class="k">2 · Target setup<i>runs on its own</i></span><div>
-<p>A <strong>talent profile object</strong> in Attio, linked to Person and Company, replaces the list. Campaign pools and pools for hot deals become <strong>saved searches</strong>, so they stay current instead of going stale as copies.</p>
-<p>Every source writes into <strong>one intake step</strong>: match on LinkedIn URL, then email, then name + company, with unsure pairs going to a weekly merge queue. Then <strong>enrich</strong> (employer, title, start date, past employers, education, plus GitHub, Scholar or patents for deep tech) and <strong>tag with Claude</strong> into a fixed taxonomy. No free text.</p>
-<p><strong>Data points that matter most:</strong> function and specialisms · domain · seniority · stage fit · location and relocation · availability and available-from (dated) · signals (dated rows) · strongest team connection and last touch · founder ratings per role · source and legal basis.</p></div></div>
+<p>A <strong>talent profile object</strong> in Attio replaces the list; deal and campaign pools become <strong>saved searches</strong> that stay current.</p>
+<p>Every source writes into <strong>one intake step</strong> that dedupes on LinkedIn URL, email, then name + company. Then <strong>enrich</strong> (employer, title, start date) and <strong>tag with Claude</strong> into a fixed taxonomy. Low-confidence tags and signals go to the weekly queue, not the record, and every signal keeps its source quote, so a wrong one can be traced and deleted.</p>
+<p><strong>Data points that matter most:</strong> function and specialisms · domain · seniority · stage fit · location and relocation · availability and available-from (dated) · signals (dated rows) · strongest team connection and last touch · founder ratings per role · <strong>intro consent</strong> (yes/no, date, roles; renewed every 6 months) · source and legal basis.</p></div></div>
 <div><span class="k">3 · Search<i>seconds, in Slack</i></span><div>
-<p><code>@talent cv engineers, industrial robotics, early-stage, Munich</code>. Claude turns the request into hard filters, soft preferences and one sentence about meaning, and <strong>reads its interpretation back</strong> so you can correct it. It then queries Attio, reads the top profiles and conversation summaries, and ranks by fit, openness and founder ratings. Each result has a "why", a timing reason and a warm path. Any search can be saved as a deal pool or a founder update.</p></div></div>
+<p><code>@talent cv engineers, industrial robotics, early-stage, Munich</code>. Claude turns the request into hard filters, soft preferences and one sentence about meaning, and <strong>reads its interpretation back</strong> so you can correct it. It then queries Attio, reads the top profiles and conversation summaries, and ranks by fit, openness and founder ratings. Each result has a "why", a timing reason and a warm path.</p></div></div>
 <div><span class="k">4 · Signals<i>tracked, not typed</i></span><div>
-<p>Each signal is a dated row with a source: chats (Claude reads them weekly), job-change checks, employer news, job-board activity, event attendance, and clicks on a <strong>monthly "roles in our portfolio" note to the pool</strong>. Every click is a signal, and "not now" sets a date to ask again. The score is <code>Σ weight × 0.5^(age / half-life)</code>, capped at 0–100 and recomputed weekly.</p></div></div>
+<p>Dated rows with a source: chats (read weekly by Claude), job-change checks, employer news, job-board activity, events, and clicks on a <strong>monthly "roles in our portfolio" note</strong>, where "not now" sets a date to ask again. Old signals fade; the score is recomputed weekly.</p></div></div>
 <div><span class="k">5 · Founders<i>weekly, opt-in</i></span><div>
-<p><strong>Weekly per open role:</strong> up to 5 profiles, each with why, a timing band and the warm path, in Slack or email. <strong>Monthly bench</strong> for founders with no open role, by function. Claude drafts it, Platform approves in one click, and the founder replies <code>1 / 2 / 3</code>. <strong>Profiles are anonymised</strong> (role, skills, city, type of employer) unless the person already said they're open to intros. A 1 sends them a one-line opt-in from the warm-path owner, and the founder gets the name only after their yes. Ratings and outcomes go back into the ranking.</p></div></div>
+<p><strong>Weekly per open role</strong> (monthly bench for the rest): up to 5 profiles with why, a timing band and the warm path, drafted by Claude and approved by Platform. <strong>Anonymised unless the person gave intro consent</strong>; a founder's <code>1</code> triggers an opt-in ask, and the name follows only after a yes. Ratings and outcomes train the ranking.</p></div></div>
+<div><span class="k">Measure<i>per loop</i></span><div>
+<p><strong>Capture:</strong> days from first touch to a tagged profile · <strong>Freshness:</strong> share of profiles with a signal in the last 90 days · <strong>Signals:</strong> share of the top 20 who take a call · <strong>Founders:</strong> reply rate, intros, hires per quarter. Baselines measured in weeks 1–2, targets set after.</p></div></div>
 </div>
 
 <div class="prose"><h2>Beyond the brief: the pocket CRM</h2>
@@ -470,7 +471,7 @@ Left out 1 confidential remark. Save? ✓ / edit</pre>
 <tr><td>2 to 4 years in role</td><td>Start date from enrichment</td><td>10</td><td>none</td></tr>
 <tr><td>Said "not looking"</td><td>Chats, memos, or "not now" in the monthly note</td><td>−30</td><td>120 d</td></tr>
 </table>
-<p>The weights are a first guess, tuned by hand at a quarterly review against who took a call. Only after about 100 outcomes are they fitted statistically; fewer would overfit.</p>
+<p>Score = <code>Σ weight × 0.5^(age / half-life)</code>, capped at 0–100. The weights are a first guess, tuned by hand at a quarterly review against who took a call. Only after about 100 outcomes are they fitted statistically; fewer would overfit.</p>
 </div></details>
 <details class="tp-more"><summary>Search: how it works, phase 1 and phase 2</summary><div class="in">
 <p>The real output of the <a href="https://github.com/Hagetino/fmv-content-engine/blob/main/talent/prompts/1_search_query.md">search prompt</a> for your example query:</p>
@@ -525,6 +526,7 @@ Lars is a weak match on the brief: nothing on bin picking, ROS2 or factory lines
 <ul>
 <li><strong>Legal basis:</strong> legitimate interest, documented in a short assessment.</li>
 <li><strong>Notice:</strong> everyone added without contact from us (referrals, imports, memos) gets a notice within 30 days, as Art. 14 requires, with an opt-out link. The monthly roles note carries the same opt-out.</li>
+<li><strong>Intro consent</strong> is collected through the monthly roles note ("happy to be shown to portfolio founders"), stored with a date, and renewed every 6 months.</li>
 <li><strong>Impact assessment</strong> for the openness score, because it profiles people.</li>
 <li><strong>Processors:</strong> data processing agreements with Anthropic, the speech-to-text provider and the enrichment provider, with EU data residency where offered. Enrichment only from providers with documented, licensed sources, never scraped LinkedIn.</li>
 <li><strong>By rule, in the prompts:</strong> no health, family or other sensitive topics; no confidential information about other companies; nothing a candidate said about their employer reaches a founder, and no name reaches a founder without the person's consent. Each rule is tested after every run (<a href="https://github.com/Hagetino/fmv-content-engine/blob/main/talent/check_outputs.py">check script</a>).</li>
