@@ -1,0 +1,13 @@
+{"people":[{"match":"p_812","name":"Anna Keller","company":"Stealth startup (robotic welding, name not given)","title":"CTO",
+"facts":["Left Helion Robotics around October 2026 (told Jonas on 2026-12-04)","Now CTO at a stealth startup building robotic welding, about 6 people (as of 2026-12-04)","Knows the Fraunhofer IPA community well"],
+"expertise":["robotics","robotic welding","CTO / engineering leadership","Fraunhofer IPA network"],
+"asks":["Senior perception engineer, ideally with factory experience; asked whether FMV knows anyone"],
+"offers":["Willing to give a talk at the FMV deep tech dinner in January 2027","Access to the Fraunhofer IPA network"],
+"signals":[{"type":"team_change","evidence":"Left Helion two months ago, now CTO at stealth startup"}],
+"relationship":{"strength_change":"same","how_we_know":"Coffee with Jonas on 2026-12-04; previously VP Engineering at Helion Robotics"},
+"visibility":"private"}],
+"follow_ups":[
+{"owner":"Jonas","what":"Intro Tobias Rehn (Kestrel Mobile Robots, perception engineer) to Anna Keller for the senior perception engineer role","due":"2026-12-07","for":"Anna Keller"},
+{"owner":"Jonas","what":"Check in with Anna Keller on whether they raised","due":"2026-12-18","for":"Anna Keller"}],
+"research_requests":["What is the name of Anna Keller's stealth robotic welding startup?","Which January date is the deep tech dinner, and is Anna Keller confirmed as a speaker?","Does Tobias Rehn have factory experience, and is he open to a move?"],
+"confirm_message":"Anna Keller: left Helion, now CTO at a stealth robotic welding startup (~6 people). Looking for a senior perception engineer. Offers a January dinner talk. Marked private.\nFollow-ups: intro Tobias Rehn to Anna by Mon 2026-12-07; check in with Anna about the raise on 2026-12-18.\nOpen: startup name, dinner date.\nSave? ✓ / edit"}

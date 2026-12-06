@@ -112,6 +112,7 @@ def cands():
 
 GAP = (HERE / "gap_section.html").read_text()
 FUNNEL = (HERE / "funnel_section.html").read_text()
+TALENT = (HERE / "talent_section.html").read_text()
 PART2 = f"""
 <section id="branding">
 <h2>Growth: personal branding</h2>
@@ -261,7 +262,7 @@ PAGE = f"""<!DOCTYPE html>
 <div class="split" style="margin-top:28px">
 <a href="#hiring"><i>90 min</i><b>Candidate sourcing</b><span>Telura, Head of Drilling Systems. 10 profiles found by working outward from the founder's benchmarks, warm intros first.</span></a>
 <a href="#branding"><i>45 min</i><b>Personal branding</b><span>Dr. Maximilian Ochs, with a working engine and a measured voice.</span></a>
-<a href="#talent"><i>45 min</i><b>Talent pool</b><span>Search by role, an openness score, a founder update that learns.</span></a>
+<a href="#talent"><i>45 min</i><b>Talent pool</b><span>A pocket CRM for the team, four loops, a founder update that learns.</span></a>
 </div>
 <p class="splitnote">Widths follow the suggested 90 + 45 + 45 minute split.</p>
 
@@ -279,11 +280,11 @@ PAGE = f"""<!DOCTYPE html>
 {PART2}
 <section id="talent">
 <h2>AI tools and workflows: talent pool</h2>
-<p class="sub">A pool you can search, that knows who is open to a move, and that updates founders on its own</p>
+<p class="sub">A pocket CRM for every team member, and four loops that keep the network current, searchable and useful to founders</p>
 <figure><video src="media/talent-pool.mp4" controls playsinline preload="metadata"></video><figcaption>58-second walkthrough of the talent pool concept, made in code for this case.</figcaption></figure>
 <div class="btns"><a class="btn" href="prototype.html">Open the working prototype</a></div>
 <p class="note" style="margin-top:-6px">Search in plain language over a mock pool of 40 fictional people, the openness signals, and the weekly founder update.</p>
-<div class="prose">{P['talent'].replace('<div class="cta">','<div class="cta" style="display:none">')}</div>
+{TALENT}
 </section>
 {HOW}
 <footer>Prepared for First Momentum Ventures as part of a confidential case study. Public information only; no one named here was contacted. · <a href="{GH}">GitHub</a> · <a href="branding.html">Part 2 deep dive</a></footer>

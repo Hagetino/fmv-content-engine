@@ -16,7 +16,7 @@
 <div class="split" style="margin-top:28px">
 <a href="#hiring"><i>90 min</i><b>Candidate sourcing</b><span>Telura, Head of Drilling Systems. 10 profiles found by working outward from the founder's benchmarks, warm intros first.</span></a>
 <a href="#branding"><i>45 min</i><b>Personal branding</b><span>Dr. Maximilian Ochs, with a working engine and a measured voice.</span></a>
-<a href="#talent"><i>45 min</i><b>Talent pool</b><span>Search by role, an openness score, a founder update that learns.</span></a>
+<a href="#talent"><i>45 min</i><b>Talent pool</b><span>A pocket CRM for the team, four loops, a founder update that learns.</span></a>
 </div>
 <p class="splitnote">Widths follow the suggested 90 + 45 + 45 minute split.</p>
 
@@ -274,101 +274,263 @@
 </div></section>
 
 <section id="talent"><div class="wrap">
-<div class="sechead"><h2>AI tools and workflows: talent pool</h2><p>A pool you can search, that knows who is open to a move, and that updates founders on its own</p></div>
+<div class="sechead"><h2>AI tools and workflows: talent pool</h2><p>A pocket CRM for every team member, and four loops that keep the network current, searchable and useful to founders</p></div>
 <figure><video src="media/talent-pool.mp4" controls playsinline preload="metadata"></video><figcaption>58-second walkthrough of the talent pool concept, made in code for this case.</figcaption></figure>
 <div class="btns"><a class="btn" href="prototype.html">Open the working prototype</a></div>
 <p class="note" style="margin-top:-6px">Search in plain language over a mock pool of 40 fictional people, the openness signals, and the weekly founder update.</p>
-<div class="prose"><p>Capture is not the bottleneck: Attio, Groovin, Slack bots, campaigns, job-board imports and scouts bring people in. The gaps: asking the pool a precise question, knowing who is movable now, and telling founders without someone remembering to.</p>
-<h2>1. Priorities</h2>
-<ol>
-<li><strong>Search by role, not keyword.</strong> "CV engineers, industrial robotics, would join early-stage, Munich" answered in seconds.</li>
-<li><strong>An openness score that updates itself.</strong> Good people rarely post "open to work"; the timing signals already sit in our chats, replies and events.</li>
-<li><strong>A weekly founder digest that learns.</strong> Founder ratings feed the ranking, so next week's list gets sharper.</li>
-</ol>
-<h2>2. Target setup</h2>
-<ul>
-<li><strong>Talent profile as an Attio object</strong> linked to Person, not a list. Lists stay as views for campaigns and per-deal pools.</li>
-<li><strong>Enrich when someone enters Attio</strong>: role, employer, start date, past employers, education, location, plus GitHub, Scholar or patents for deep tech. Refresh more often for high scores. GDPR: legitimate interest, opt-out in first outreach, delete on request.</li>
-<li><strong>Claude tags into a fixed taxonomy</strong>, no free text: function, seniority, domain, skills, stage fit, location and relocation.</li>
-</ul>
-<p><strong>Must-have fields:</strong> function, seniority, domain, skills, location + relocation, availability, dated signals, openness score, strongest team connection, founder ratings per role, last interaction, consent.</p>
-<h2>3. Searchable</h2>
-<p>Nightly sync from Attio to Postgres + pgvector. Hard filters first (location, availability), then keyword + vector match, then rerank by openness and founder ratings. Front door is Claude in Slack (<code>@talent cv engineer robotics munich</code>), showing how it read the query so you can correct it.</p>
-<h2>4. Signals and automatic tracking</h2>
-<p><code>score = min(100, sum of weight × 0.5^(age_days / half_life))</code></p>
+<style>
+.tp-diagram{margin:28px 0 8px;overflow-x:auto;background:#fff;border:1px solid var(--ink)}
+.tp-diagram svg{display:block;min-width:660px;width:100%;height:auto}
+.tp-one{background:#fff;border:1px solid var(--ink);margin:24px 0}
+.tp-one>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 20px;border-bottom:1px solid var(--soft)}
+.tp-one>div:last-child{border-bottom:0}
+.tp-one .k{font-family:var(--display);text-transform:uppercase;font-size:12.5px;font-weight:700;padding-top:2px}
+.tp-one .k i{display:block;font-style:normal;color:var(--purple);font-weight:400}
+.tp-one p{margin:0 0 6px;font-size:15px}.tp-one p:last-child{margin:0}
+@media(max-width:700px){.tp-one>div{grid-template-columns:1fr;gap:4px}}
+.tp-more{margin:0;border:1px solid var(--ink);border-top:0;background:#fff}
+.tp-more:first-of-type{border-top:1px solid var(--ink)}
+.tp-more summary{cursor:pointer;list-style:none;padding:14px 20px;font-family:var(--display);text-transform:uppercase;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.tp-more summary::-webkit-details-marker{display:none}
+.tp-more summary::after{content:"+";font-weight:400}
+.tp-more[open] summary{background:var(--ink);color:#fff}
+.tp-more[open] summary::after{content:"–"}
+.tp-more .in{padding:18px 20px 6px}
+.tp-more table{margin:12px 0 18px;font-size:14px}
+.tp-more pre{white-space:pre-wrap;font-size:12.5px}
+.tp-group{margin:18px 0 0}
+</style>
+
+<div class="prose">
+<p><strong>The talent pool is one view of a bigger asset: FMV's network.</strong> Today Attio knows who emailed whom. It does not know what was said over coffee, who is good for what, or who just changed jobs. That knowledge sits in people's heads and phones, so most of the network is dead connections. And people flow in from seven places, then wait until someone remembers them.</p>
+<p>I'd fix both with <strong>a pocket CRM for every team member</strong>: a voice memo after each conversation becomes proprietary, structured data. Around that sit <strong>four loops on one record</strong>. Each runs on a schedule, feeds the next, and gets better with every run. That is the talent flywheel from your brief, made concrete.</p>
+</div>
+
+<figure class="tp-diagram" aria-label="Four loops around one Attio talent profile">
+<svg viewBox="0 0 820 500" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" font-size="13" fill="#000">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#731fc5"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker>
+</defs>
+<!-- flywheel ring -->
+<path d="M272 82 H548" stroke="#731fc5" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+<path d="M676 174 V326" stroke="#731fc5" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+<path d="M548 418 H272" stroke="#731fc5" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+<path d="M144 326 V174" stroke="#731fc5" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+<g font-family="Space Mono, monospace" font-size="11" fill="#731fc5">
+<text x="410" y="72" text-anchor="middle">NEW PEOPLE GET WATCHED</text>
+<text x="688" y="254">FRESH DATA</text><text x="688" y="268">BECOMES SIGNALS</text>
+<text x="410" y="436" text-anchor="middle">RANKED, MOVABLE PEOPLE</text>
+<text x="132" y="248" text-anchor="end">INTROS AND</text><text x="132" y="262" text-anchor="end">REFERRALS</text>
+</g>
+<!-- spokes to the record -->
+<g stroke="#000" stroke-width="1" fill="none">
+<path d="M272 172 L318 206" marker-end="url(#ak)"/><path d="M548 172 L502 206" marker-start="url(#ak)" marker-end="url(#ak)"/>
+<path d="M548 328 L502 294" marker-start="url(#ak)" marker-end="url(#ak)"/><path d="M272 328 L318 294" marker-start="url(#ak)" marker-end="url(#ak)"/>
+</g>
+<!-- record -->
+<rect x="318" y="206" width="184" height="88" fill="#000"/>
+<g fill="#fff" text-anchor="middle"><text x="410" y="236" font-family="Space Mono, monospace" font-weight="700" font-size="14">ATTIO</text>
+<text x="410" y="254" font-family="Space Mono, monospace" font-weight="700" font-size="14">TALENT PROFILE</text>
+<text x="410" y="278" fill="#bdbdbd" font-size="12">search: @talent in Slack</text></g>
+<!-- loops -->
+<g>
+<rect x="20" y="20" width="252" height="152" fill="#fff" stroke="#000"/>
+<text x="38" y="48" font-family="Space Mono, monospace" font-weight="700" font-size="14">01 CAPTURE</text>
+<text x="38" y="76">Pocket CRM: memo after a meeting</text><text x="38" y="98">Every source → one intake</text><text x="38" y="120">Dedupe, enrich, tag</text>
+<text x="38" y="150" fill="#8f8f8f" font-size="12">on every new contact</text>
+</g>
+<g>
+<rect x="548" y="20" width="252" height="152" fill="#fff" stroke="#000"/>
+<text x="566" y="48" font-family="Space Mono, monospace" font-weight="700" font-size="14">02 FRESHNESS</text>
+<text x="566" y="76">Claude reads synced chats</text><text x="566" y="98">Job changes re-checked</text><text x="566" y="120">Dated rows, never overwrites</text>
+<text x="566" y="150" fill="#8f8f8f" font-size="12">weekly + monthly</text>
+</g>
+<g>
+<rect x="548" y="328" width="252" height="152" fill="#fff" stroke="#000"/>
+<text x="566" y="356" font-family="Space Mono, monospace" font-weight="700" font-size="14">03 SIGNALS</text>
+<text x="566" y="384">Openness score 0–100</text><text x="566" y="406">Monthly roles note to the pool</text><text x="566" y="428">Weights refit on outcomes</text>
+<text x="566" y="458" fill="#8f8f8f" font-size="12">daily score, quarterly refit</text>
+</g>
+<g>
+<rect x="20" y="328" width="252" height="152" fill="#fff" stroke="#000"/>
+<text x="38" y="356" font-family="Space Mono, monospace" font-weight="700" font-size="14">04 FOUNDERS</text>
+<text x="38" y="384">Top 5 per open role</text><text x="38" y="406">Founder rates 1 · 2 · 3</text><text x="38" y="428">Ratings + hires train ranking</text>
+<text x="38" y="458" fill="#8f8f8f" font-size="12">weekly, human-approved</text>
+</g>
+</svg>
+</figure>
+<p class="note" style="margin-top:0">Purple: the flywheel, where each loop's output is the next loop's input. Black: every loop reads from and writes to the same record.</p>
+
+<div class="prose"><h2>The pocket CRM</h2>
+<p>Every team member gets the CRM in the chat they already use (WhatsApp, Telegram or Slack), not in an app they have to open.</p></div>
+<div class="flow">
+<div class="row"><span class="lbl">After a conversation · 30 seconds</span><span class="step">Calendar meeting with an outside person ends</span><span class="ar">→</span><span class="step">Nudge: "How was Anna? Hold to talk"</span><span class="ar">→</span><span class="step h">Voice memo, a note, or a photo of a business card</span></div>
+<div class="row"><span class="lbl">Automatic · under a minute</span><span class="step">Transcribe</span><span class="ar">→</span><span class="step">Claude matches people in Attio and extracts facts, expertise, asks, offers, signals and follow-ups</span><span class="ar">→</span><span class="step h">Confirm in chat: ✓ or edit</span></div>
+<div class="row"><span class="lbl">In the background</span><span class="step">Research fills the gaps the memo left open</span><span class="ar">→</span><span class="step">Monthly re-check of anyone active</span><span class="ar">→</span><span class="step">Dated rows in Attio, never overwritten</span></div>
+<div class="row"><span class="lbl">What the team member gets back · why they keep using it</span><span class="step">Brief 30 min before a meeting: "last time you talked about…"</span><span class="step">Follow-ups they promised, on the day</span><span class="step">"3 people you know changed jobs this month"</span></div>
+</div>
+<p class="note">The real output of the <a href="https://github.com/Hagetino/fmv-content-engine/blob/main/talent/prompts/4_pocket_memo.md">memo prompt</a> on a fictional 40-second memo. The memo mentioned a divorce and an off-the-record remark about another company's round. The divorce was dropped, the remark went to a private note only the sender sees, and the rest became shared data:</p>
+<pre style="white-space:pre-wrap;background:#fff;border:1px solid var(--ink);padding:16px 18px;font-size:12.5px">Anna Keller: left Helion about 2 months ago, now CTO at a stealth robotic-welding startup (~6 people).
+Wants a senior perception engineer with factory experience.
+Offers: a talk at the January deep tech dinner; strong Fraunhofer IPA network.
+To do: send Anna Tobias Rehn on Mon 2026-12-07; check in about the raise on 2026-12-18.
+Save? ✓ / edit</pre>
+<div class="prose"><p><strong>This is what turns the network into a resource.</strong> Asks and offers make the network searchable by what people need and can give: "who knows the Fraunhofer IPA crowd?", "which founders are hiring perception engineers?". Anna's ask just became a role for the talent search, and her offer a speaker for an event. Relationships belong to FMV's record, so they don't leave with a team member. A counter shows how often someone was asked for a favour this quarter, so the team doesn't over-ask the same expert.</p></div>
+
+<div class="prose"><h2>The one-page concept</h2></div>
+<div class="tp-one">
+<div><span class="k">1 · Priorities<i>what first, why</i></span><div>
+<p><strong>① A pocket CRM, plus no manual hand-offs (capture loop).</strong> The most valuable data, what people said, never reaches Attio, because nobody types notes on the way out of a meeting. And four of the seven ways in still need someone to act: the browser extension, tagging a bot in Slack, asking Claude to check before a campaign, and referrals, which have no path at all. Everything downstream depends on one clean, rich record.</p>
+<p><strong>② An openness score that learns (signal loop).</strong> "Who is open right now" is the input for the founder list, and good people rarely post "open to work".</p>
+<p><strong>③ The founder update (founder loop).</strong> It is the only part founders see, and their ratings are what teach the system.</p>
+<p class="why">Search is not on the list on purpose. Once profiles are clean and tagged, Claude can query Attio directly, so it comes almost for free.</p></div></div>
+<div><span class="k">2 · Target setup<i>runs on its own</i></span><div>
+<p>A <strong>talent profile object</strong> in Attio, linked to Person and Company, replaces the list. Campaigns and pools for hot deals become <strong>saved searches</strong>, so they stay current instead of going stale as copies.</p>
+<p>Every source writes into <strong>one intake step</strong>: match on LinkedIn URL, then email, then name + company. Unsure pairs go to a weekly merge queue. Then <strong>enrich</strong> (employer, title, start date, past employers, education, plus GitHub, Scholar or patents for deep tech) and <strong>tag with Claude</strong> into a fixed taxonomy. No free text.</p>
+<p><strong>Data points that matter most:</strong> function and specialisms · domain · seniority · stage fit · location and relocation · availability and available-from (dated) · signals (dated rows) · strongest team connection and last touch · founder ratings per role · source and consent.</p></div></div>
+<div><span class="k">3 · Search<i>seconds, in Slack</i></span><div>
+<p><code>@talent cv engineers, industrial robotics, early-stage, Munich</code>. Claude turns the request into hard filters, soft preferences and one sentence about meaning, and <strong>reads its interpretation back</strong> so you can correct it. It then queries Attio, reads the top profiles and conversation summaries, and ranks by fit, openness and founder ratings. Each result has a "why", a timing reason and a warm path. Any search can be saved as a deal pool or a founder update.</p></div></div>
+<div><span class="k">4 · Signals<i>tracked, not typed</i></span><div>
+<p>Each signal is a dated row with a source: chats (Claude reads them weekly), job-change checks, employer news, job-board activity, event attendance, and clicks on a <strong>monthly "roles in our portfolio" note to the pool</strong>. The note is a loop in itself: every click is a signal, and "not now" sets a date to ask again. Score = <code>Σ weight × 0.5^(age / half-life)</code>. Each quarter the weights are refit on who actually took a call.</p></div></div>
+<div><span class="k">5 · Founders<i>weekly, learns</i></span><div>
+<p><strong>Weekly per open role:</strong> 5 people at most, each with why, timing and warm path, in Slack or email. <strong>Monthly bench</strong> for founders with no open role: the most movable people by function. Claude drafts it, Platform approves in one click, and the founder replies <code>1 / 2 / 3</code>. A 1 creates an intro task for the team member who knows the person. Ratings and hires go back into the ranking and the signal weights.</p></div></div>
+</div>
+
+<div class="prose"><h2>Details</h2></div>
+
+<details class="tp-more"><summary>Pain points as the network grows, and which part fixes each</summary><div class="in">
 <table>
-<thead>
-<tr>
-<th>Signal</th>
-<th>Weight</th>
-<th>Half-life</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Told us they're open (Claude reads chats)</td>
-<td>40</td>
-<td>60 d</td>
-</tr>
-<tr>
-<td>"Open to work", title to advisor or stealth</td>
-<td>35</td>
-<td>90 d</td>
-</tr>
-<tr>
-<td>Employer dissolved, layoffs, failed round</td>
-<td>30</td>
-<td>120 d</td>
-</tr>
-<tr>
-<td>Job-board sign-up</td>
-<td>25</td>
-<td>45 d</td>
-</tr>
-<tr>
-<td>Replied, came to an event, clicked a role</td>
-<td>15</td>
-<td>30 d</td>
-</tr>
-<tr>
-<td>2 to 4 years in role</td>
-<td>10</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Said "not looking"</td>
-<td>minus 30</td>
-<td>120 d</td>
-</tr>
-</tbody>
+<tr><th>Pain point</th><th>What it costs</th><th>Fixed by</th></tr>
+<tr><td>What was said never gets written down</td><td>Attio knows who emailed whom, not who needs a CTO or knows Fraunhofer IPA</td><td>Pocket CRM memo after each meeting</td></tr>
+<tr><td>Typing into a CRM on the go</td><td>Notes happen days later or not at all</td><td>Voice in the chat app people already use</td></tr>
+<tr><td>The same person three times</td><td>Duplicates from Groovin, sign-ups and Slack; history split across them</td><td>One intake with dedupe and a weekly merge queue</td></tr>
+<tr><td>Coverage depends on personal settings</td><td>Groovin sync differs per member; private WhatsApp stays dark</td><td>Team default for tagged contacts; the memo covers the rest</td></tr>
+<tr><td>Data decays</td><td>People change jobs; titles and availability go stale</td><td>Freshness loop: weekly chat read, monthly re-checks</td></tr>
+<tr><td>LinkedIn connections aren't relationships</td><td>Thousands of connections, no idea which are real</td><td>Relationship strength from meetings, replies and memos</td></tr>
+<tr><td>LinkedIn data isn't ours</td><td>No API for connections or messages; scraping breaks its terms</td><td>Store what we learn in Attio; Groovin syncs only our own conversations</td></tr>
+<tr><td>Someone leaves FMV, and their network leaves too</td><td>Years of relationships gone</td><td>Notes and relationships live in the shared record</td></tr>
+<tr><td>Nobody knows who is good for what</td><td>The network can't be used as a resource</td><td>Asks, offers and expertise extracted from every memo</td></tr>
+<tr><td>Promised intros get forgotten</td><td>Trust erodes on both sides</td><td>Follow-ups from memos, due-date nudges</td></tr>
+<tr><td>Over-asking the same people</td><td>Five team members ask one expert for favours</td><td>Favour counter per person per quarter</td></tr>
+<tr><td>Everyone who emails gets added</td><td>Vendors and noise bury the talent</td><td>Talent object only after a tag, a memo or a source rule</td></tr>
+<tr><td>Scouts don't see what happened</td><td>Referrals slow down</td><td>Referral form with credit and a status update</td></tr>
+<tr><td>Personal notes about people</td><td>GDPR risk, and team members afraid to write</td><td>Private notes for the sender only, no sensitive topics by rule, notice and opt-out</td></tr>
 </table>
-<p>Weights are a first guess, refit after a quarter on who took a call. The weekly Claude clean-up writes dated signal rows, not one overwritten field.</p>
-<h2>5. Founder update</h2>
+</div></details>
+
+<details class="tp-more"><summary>Capture loop: every source, before and after</summary><div class="in">
+<table>
+<tr><th>Source</th><th>Today</th><th>Target</th></tr>
+<tr><td>Email and calendar</td><td>Attio auto-sync</td><td>Same, plus the intake step: dedupe, enrich, tag</td></tr>
+<tr><td>LinkedIn and WhatsApp (Groovin)</td><td>Sync depends on each person's setting; extension click for new profiles</td><td>Team default "sync contacts tagged talent". The extension click is the only manual step left, one click</td></tr>
+<tr><td>Slack posts</td><td>Someone tags the Attio or Claude bot</td><td>A Slack shortcut "add to talent pool" on any message, or the bot picks up LinkedIn links in #talent on its own</td></tr>
+<tr><td>Outreach campaigns</td><td>Ask Claude to check "already in touch?" before each push</td><td>Runs automatically when founders approve a lead list, and flags existing conversations to the owner</td></tr>
+<tr><td>Job-board sign-ups</td><td>Weekly batch import</td><td>Webhook on sign-up, same day</td></tr>
+<tr><td>Venture Scouts and network referrals</td><td>No path: email or a chat message</td><td>A two-field form (LinkedIn URL + one line) that writes to the intake and credits the scout. Scouts see what happened to their referrals</td></tr>
+<tr><td>Events</td><td>Not listed</td><td>Guest list import after each event, with attendance as a signal</td></tr>
+<tr><td>Coffees, calls, dinners</td><td>Nothing, unless someone types a note</td><td>Pocket CRM: nudge after the calendar event, voice memo, confirm in chat</td></tr>
+</table>
+<p class="note">Measure: time from first touch to a tagged profile, and duplicates per 100 new records.</p>
+</div></details>
+
+<details class="tp-more"><summary>Freshness loop: how profiles stay current</summary><div class="in">
 <ul>
-<li><strong>Frequency:</strong> weekly, same weekday, per open role.</li>
-<li><strong>Format:</strong> Slack DM or email, max 5 people, each with why, timing reason and warm path. Founder replies 1 (intro), 2 (maybe), 3 (no).</li>
-<li><strong>Generation:</strong> the saved search runs, Claude drafts the lines, Platform checks and sends. People rated already or shown in the last 4 weeks are skipped. People marked "not looking" still show in search, because that can change, but never go into a digest. Replies are parsed back into Attio; a "1" creates an intro task for the connected team member.</li>
-<li><strong>Measure:</strong> reply rate, intros, hires.</li>
+<li><strong>Weekly:</strong> Claude reads the week's synced conversations per person (<a href="https://github.com/Hagetino/fmv-content-engine/blob/main/talent/prompts/2_chat_signals.md">prompt</a>) and writes dated signal rows, availability and available-from. It never overwrites, so the history stays.</li>
+<li><strong>Monthly:</strong> enrichment re-checks the job of everyone with openness ≥ 40 or a founder rating of 1 or 2. <strong>Quarterly:</strong> everyone else. That keeps the cost per row down.</li>
+<li><strong>Employer watch:</strong> layoffs, insolvency, failed rounds and acquisitions at companies where pool members work trigger a signal for each of them.</li>
+<li><strong>Privacy:</strong> the prompt skips health, family and other private topics by rule. A notice in the first contact, an opt-out link in every monthly note, and deletion on request.</li>
 </ul>
-<pre><code>CAPTURE (Attio, Groovin, Slack bot, campaigns, job board, scouts)
-   │
-ENRICH + TAG (Claude taxonomy, chat signals)
-   │
-ATTIO talent profile ──nightly──&gt; Postgres + pgvector ──&gt; @talent in Slack
-   │ signals → openness score
-WEEKLY DIGEST per role ──&gt; founder rates 1-3 ──&gt; back into ranking ─┐
-   ▲                                                                │
-   └────────────────────────────────────────────────────────────────┘
-</code></pre>
-<h2>Tools</h2>
+<p class="note">Tested on a fictional chat: from "3-month notice, realistically March" Claude wrote <code>available_from: 2027-03</code>, and a remark about the person's kids did not reach the profile.</p>
+</div></details>
+
+<details class="tp-more"><summary>Signal loop: which signals, where they come from</summary><div class="in">
+<table>
+<tr><th>Signal</th><th>Source, tracked by</th><th>Weight</th><th>Half-life</th></tr>
+<tr><td>Told us they're open</td><td>Synced chats and email, weekly Claude read</td><td>40</td><td>60 d</td></tr>
+<tr><td>Title to advisor, consultant or stealth; "open to work"</td><td>Monthly enrichment re-check</td><td>35</td><td>90 d</td></tr>
+<tr><td>Employer layoffs, insolvency, failed round, acquired</td><td>News and register alerts on pool employers</td><td>30</td><td>120 d</td></tr>
+<tr><td>Signed up or updated job-board profile</td><td>Job-board webhook</td><td>25</td><td>45 d</td></tr>
+<tr><td>Clicked a role, replied, came to an event</td><td>Monthly roles note, Attio email, event import</td><td>15</td><td>30 d</td></tr>
+<tr><td>Manager or close colleagues left</td><td>Enrichment on the same company</td><td>15</td><td>90 d</td></tr>
+<tr><td>2 to 4 years in role, vesting cliff passed</td><td>Start date from enrichment</td><td>10</td><td>none</td></tr>
+<tr><td>Said "not looking"</td><td>Chats, or "not now" in the monthly note</td><td>−30</td><td>120 d</td></tr>
+</table>
+<p>The weights are a first guess. After a quarter, they are refit with a simple regression on "took a call within 30 days of being shown". That makes the score itself a loop.</p>
+</div></details>
+
+<details class="tp-more"><summary>Search: how it works, phase 1 and phase 2</summary><div class="in">
+<p>The real output of the <a href="https://github.com/Hagetino/fmv-content-engine/blob/main/talent/prompts/1_search_query.md">search prompt</a> for your example query:</p>
+<pre>hard:     function = engineering · specialisms = computer-vision, machine-vision, perception
+          domains = industrial-robotics
+soft:     stage_fit = early · location = Munich, or open to relocate
+semantic: "Has built or shipped vision systems for industrial robots (bin picking,
+          inspection, a vision system running on a factory line) and has shown
+          appetite for early-stage startups."
+read-back: "I'm looking for engineers with computer vision skills and industrial
+          robotics experience; people in or willing to move to Munich and open to
+          early-stage startups rank higher; anyone marked not_now stays in, ranked lower."</pre>
 <ul>
-<li><strong>Attio</strong> stays the system of record; <strong>Groovin</strong> keeps LinkedIn and WhatsApp flowing in.</li>
-<li><strong>Attio workflows</strong> first; <strong>n8n</strong> (EU-hosted) only where Attio can't do the step.</li>
-<li><strong>Enrichment API</strong> (Clay or similar), pay per row.</li>
-<li><strong>Postgres + pgvector</strong> for hybrid search at low cost.</li>
-<li><strong>Claude</strong> for tagging, query parsing, chat signals, digest drafts and reply parsing.</li>
+<li><strong>Phase 1, now:</strong> Claude in Slack calls Attio directly through its API or MCP server, filters on the hard fields, then reads the top ~50 profiles and conversation summaries for the semantic part. At a pool of a few thousand people that takes seconds and needs no new database.</li>
+<li><strong>Phase 2, if the pool grows past ~10k or gets slow:</strong> a nightly copy into Postgres + pgvector for keyword plus meaning search, with Claude only re-ranking.</li>
+<li><strong>"Find more like this":</strong> people founders rated 1 become example profiles to search from.</li>
 </ul>
-<p>Prototype with mock data: <a href="prototype.html">the prototype</a>.</p></div>
+</div></details>
+
+<details class="tp-more"><summary>Founder loop: a real draft, and what it learns</summary><div class="in">
+<p>The <a href="https://github.com/Hagetino/fmv-content-engine/blob/main/talent/prompts/3_founder_update.md">founder-update prompt</a> on fictional data, unedited, shortened to two of its three people:</p>
+<pre>Hi Svenja,
+
+Three people this week, each with a signal from the last four weeks.
+
+1. Lena Marquardt, Senior Computer Vision Engineer, Halvor Automation, Munich
+Why: 6D pose estimation, bin picking and ROS2, which is your brief. Bin picking is the
+factory-line work you found missing in Sven ("too automotive, never shipped on a factory line").
+Timing: vision team folded into parent in Q1 (23 days ago). Notice is 3 months, realistically March.
+Warm path: Jonas
+
+2. Lars Becker, Founder (wound down), Visiontrack, Munich
+Why: computer vision and quality inspection, plus hiring experience.
+Timing: said they are looking for a team to join, not founding again yet (14 days ago).
+Warm path: Clara
+
+Reply per person 1 / 2 / 3.
+
+Reviewer notes: left out Sven (rated 3, not_now), Jakob (shown in the last 4 weeks), Felix
+(no bin picking or ROS2). Check Lena: "in_conversation" may mean another process.</pre>
+<ul>
+<li><strong>Cadence:</strong> Monday 7:00 the saved searches run. Claude drafts, and Platform approves in Slack by 10:00. Never more than 5 people, and nobody shown twice in 4 weeks.</li>
+<li><strong>Replies</strong> are parsed into Attio. A 1 creates an intro task for the warm-path owner, a 3 hides that person for this role, and every outcome (intro, call, hire) is logged.</li>
+<li><strong>What it learns:</strong> ratings re-rank the next list, and outcomes refit the signal weights. Measure reply rate, intros per update and hires per quarter.</li>
+</ul>
+</div></details>
+
+<details class="tp-more"><summary>Tools, and a 6-week rollout</summary><div class="in">
+<table>
+<tr><th>Tool</th><th>Job</th><th>Why</th></tr>
+<tr><td>Attio</td><td>The record, saved searches, workflows</td><td>Already the system of record, and already syncs email and calendar</td></tr>
+<tr><td>Groovin</td><td>LinkedIn and WhatsApp in</td><td>Already in use. Only the team default for sync changes</td></tr>
+<tr><td>Claude</td><td>Tagging, chat signals, search, drafts, reply parsing</td><td>Reads Attio through its API or MCP server; runs on a schedule</td></tr>
+<tr><td>Slack, WhatsApp or Telegram bot</td><td>Pocket CRM, search, add-to-pool shortcut, approvals</td><td>Where the team already is; voice is faster than typing</td></tr>
+<tr><td>Speech-to-text (e.g. ElevenLabs Scribe or Whisper)</td><td>Memo transcription</td><td>German and English, seconds per memo</td></tr>
+<tr><td>n8n (EU-hosted)</td><td>Glue where Attio workflows can't do it</td><td>Webhooks, schedules, retries; data stays in the EU</td></tr>
+<tr><td>Clay or similar</td><td>Enrichment and job-change checks</td><td>Pay per row, re-checks by score band</td></tr>
+<tr><td>A form tool (e.g. Tally)</td><td>Scout referrals</td><td>Two fields, writes to the intake</td></tr>
+<tr><td>Postgres + pgvector</td><td>Phase 2 search only</td><td>Cheap hybrid search once the pool is large</td></tr>
+</table>
+<p><strong>Weeks 1–2:</strong> talent object, intake with dedupe, enrichment, taxonomy, scout form, pocket CRM bot for 2 pilot team members. <strong>Weeks 3–4:</strong> weekly chat read, signals, score, monthly roles note. <strong>Weeks 5–6:</strong> @talent in Slack, founder updates with 3 pilot founders. <strong>After a quarter:</strong> refit the weights, then roll out to every portfolio founder.</p>
+</div></details>
+
+<div class="prose tp-group">
+<h2>Bonus: prototype and prompts</h2>
+<ul>
+<li><strong><a href="prototype.html">Working prototype</a>:</strong> search, an openness table and the founder update on 40 fictional people. Its query reading is rule-based, standing in for the prompt below.</li>
+<li><strong><a href="https://github.com/Hagetino/fmv-content-engine/tree/main/talent">Four Claude prompts</a></strong> for the pocket CRM memo, search, chat signals and the founder update, with fictional samples and a script that runs them. These are the prompts that make the loops above run.</li>
+<li><strong>The prompts went through a loop too.</strong> Version 1 of the founder update guessed pronouns from first names and made up a comparison between two candidates. Version 2 fixed the comparison but still guessed pronouns. Version 3 makes that a hard rule with a self-check, and the run script now fails if a pronoun appears. The memo prompt took two rounds: v1 made the whole person private because of one off-the-record remark, and v2 keeps just that remark private. Each version's output is in the repo.</li>
+</ul>
+<p class="why"><strong>Tools I used:</strong> Claude Code (Claude Opus) to design and write this part and the prototype, Claude Sonnet through the Claude CLI to test the prompts, and a fresh Claude agent as a grader against a rubric built from the brief. The decisions and wording are mine.</p>
+</div>
+
 </div></section>
 
 <section id="how"><div class="wrap">
