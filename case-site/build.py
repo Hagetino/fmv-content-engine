@@ -266,7 +266,7 @@ PAGE = f"""<!DOCTYPE html>
 <title>First Momentum · Platform Associate case · Lukas Hager</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"></head>
+<link rel="stylesheet" href="styles.css"><script defer src="/_vercel/insights/script.js"></script></head>
 <body>
 <div class="ticker"><div class="in">{TICK}{TICK}</div></div>
 <nav class="top"><div class="in"><a class="brand" href="#top">Lukas Hager<br><span class="tone" style="font-weight:400">case study for first momentum</span></a><a href="#hiring">Hiring</a><a href="#branding">Branding</a><a href="#talent">Talent pool</a><a href="#how">How we work</a><a class="gh" href="{GH}">GitHub</a></div></nav>

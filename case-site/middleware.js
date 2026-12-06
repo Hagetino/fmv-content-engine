@@ -1,6 +1,6 @@
 // Password gate for the case-study site (Vercel Routing Middleware, runs before any file is served).
 // Password: "case study Lukas" (case and extra spaces ignored). On success sets a 30-day HttpOnly cookie.
-export const config = { matcher: "/:path*" };
+export const config = { matcher: "/((?!_vercel/).*)" };
 
 const PASSWORD = "case study lukas";
 const COOKIE = "fmv_case";
@@ -42,6 +42,7 @@ export default async function middleware(request) {
     const dest = String(form.get("next") || "/");
     const safe = dest.startsWith("/") && !dest.startsWith("//") ? dest : "/";
     if (norm(form.get("password")) === PASSWORD) {
+      console.log("unlock", JSON.stringify({ at: new Date().toISOString(), country: request.headers.get("x-vercel-ip-country"), city: request.headers.get("x-vercel-ip-city"), ua: request.headers.get("user-agent") }));
       return new Response(null, { status: 303, headers: {
         location: safe,
         "set-cookie": `${COOKIE}=${TOKEN}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`,
