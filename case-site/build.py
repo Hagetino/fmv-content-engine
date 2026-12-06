@@ -231,17 +231,6 @@ HOW = f"""
 <a href="{GH}#readme"><code>README</code><span>How it all fits together, and how to run it</span></a>
 </div>
 
-<div class="prose">
-<h2>How this site is designed</h2>
-<ul>
-<li><strong>One reading column</strong>, 760 pixels wide, top to bottom in the order of the brief. No dashboards: you read it like a memo and can open the evidence where you want it (shortlist rows, deep dive, repo).</li>
-<li><strong>Type:</strong> Newsreader, a serif, for headings, so it reads like an argument rather than an app. Inter for body text.</li>
-<li><strong>Colour:</strong> near-black and white, with one quiet accent for links, human steps and scores, and amber only for candidates below the bar.</li>
-<li><strong>Every choice carries its "why"</strong>, in grey under the claim, so the reasoning can be checked line by line.</li>
-<li><strong>Architecture:</strong> static HTML on Vercel. A small middleware checks the password before any file is served, including the films and the prototype, and sets a 30-day cookie. No trackers or analytics, and the pages are marked noindex.</li>
-<li><strong>Confidentiality:</strong> public information only, case material kept behind the password, and the repository private.</li>
-</ul>
-</div>
 </section>
 """
 
