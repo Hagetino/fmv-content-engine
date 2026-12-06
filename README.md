@@ -1,7 +1,7 @@
 # FMV personal-brand engine
 
 Built for the First Momentum Ventures Platform Associate case study (part 2: personal branding), 6 December 2026.
-Strategy page: [`site/index.html`](site/index.html). This repo is the working system behind it.
+Case site: `case-site/` (password protected on Vercel). This repo is the working system behind Part 2; the films and inspiration boards are in [fmv-case-films](https://github.com/Hagetino/fmv-case-films).
 
 **Goal:** make Dr. Maximilian Ochs the deep-tech VC European founders call first, with about 10 minutes a week of his time for content.
 **Rule:** the engine drafts, scores, queues and learns. A person posts, sends and comments. Nothing goes out automatically.

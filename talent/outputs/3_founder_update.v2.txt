@@ -1,0 +1,29 @@
+Hi Svenja,
+
+Three people to look at for the Krallo perception role this week.
+
+**1. Lena Marquardt**, Senior Computer Vision Engineer, Halvor Automation, Munich
+- Why: Her skills are 6D pose estimation, bin picking and ROS2, which is the brief. You passed on Sven as "too automotive, never shipped on a factory line"; Lena works at an automation company.
+- Timing: Her vision team is being folded into the parent in Q1 (signal 23 days ago). She has a 3-month notice period, so realistically March (8 days ago).
+- Warm path: Jonas
+
+**2. Lars Becker**, Founder (wound down), Visiontrack, Munich
+- Why: His skills are computer vision and quality inspection, and he has hiring experience.
+- Timing: He said 14 days ago that he is looking for a team to join and isn't founding again yet.
+- Warm path: Clara
+
+**3. Wei Zhang**, Robot Learning Engineer, Graspwise, London
+- Why: Wei works on imitation learning and computer vision for robotics, and is open to relocating.
+- Timing: Wei said 8 days ago they would move for the right robotics team.
+- Warm path: Mira
+
+Reply per person 1 / 2 / 3.
+
+---
+Reviewer notes:
+- Left out: Sven Ohlsen (rated 3, and not_now). Jakob Steiner (shown in the last 4 weeks, and no recent signals). Felix Hartung (openness 31, availability unknown, and the only signal is a title change to advisor; the skills are FPGA and camera pipelines, with no bin picking or ROS2). Tobias Rehn was rated 1 earlier and isn't in this search.
+- Check: Lena's availability is "in_conversation". Confirm that doesn't mean a process with someone else.
+- Check: I didn't claim Lena has shipped on a factory line, because the data doesn't say so. Add it if Jonas knows.
+- Check: Lars's current work isn't clear, so confirm he is hands-on in perception, not only a founder.
+- Check: Wei's profile has no bin picking or ROS2. The fit is weaker, and the Munich 3-days-a-week requirement means relocation.
+- Check: "What changed" is based only on the exclusion lists. I don't have last week's candidate list, so I couldn't confirm all three are new.

@@ -219,17 +219,25 @@ HOW = f"""
 <div><div class="k">Part 3</div><div class="v">41 → 49 <small class="note">/ 60</small></div><p>Cut to one page, invented numbers removed, "not looking" rule made explicit</p></div>
 </div>
 
-<div class="prose"><h2>The code</h2><p>Everything behind Part 2 and this site is in one repository, with a README for each part:</p></div>
+<div class="prose"><h2>See the work on GitHub</h2>
+<p>This page tells you what I did. The two repositories show what I built: the actual code, prompts and outputs, so you can check how every part was made and run it yourself.</p></div>
 <div class="repo">
+<a href="{GH}"><code>fmv-content-engine</code><span>Part 2 engine: voice analysis, drafts, the improvement loop, the network database, comment assist, and this website</span></a>
+<a href="https://github.com/Hagetino/fmv-case-films"><code>fmv-case-films</code><span>How the Starforge and talent-pool films and their inspiration boards were made</span></a>
 <a href="{GH}/blob/main/voice_analysis.py"><code>voice_analysis.py</code><span>Measures Max's style and checks every draft against it</span></a>
-<a href="{GH}/blob/main/engine.py"><code>engine.py</code><span>Research, ideas, drafts, fact-check, review queue</span></a>
 <a href="{GH}/blob/main/loop.py"><code>loop.py</code><span>Two judges, revisions, lessons for the next run</span></a>
 <a href="{GH}/blob/main/network.py"><code>network.py</code><span>Ecosystem database, who knows whom, weekly queue</span></a>
-<a href="{GH}/blob/main/comments.py"><code>comments.py</code><span>Comment options in his voice, or a reason to skip</span></a>
 <a href="{GH}/tree/main/examples"><code>examples/</code><span>Real outputs from the 6 December runs</span></a>
-<a href="{GH}/tree/main/case-site"><code>case-site/</code><span>This website and its password check</span></a>
-<a href="{GH}#readme"><code>README</code><span>How it all fits together, and how to run it</span></a>
 </div>
+
+<div class="prose"><h2>How the films and boards are made</h2>
+<p>I start from my self-built <strong>taste graph</strong>: references I've rated against each other (launch films, product sites, motion), which set the look before anything is generated. I use it for design work like this case, too. From there:</p></div>
+<div class="shots">
+<figure><img src="media/process/board.jpg" alt="Inspiration board for the Starforge film" loading="lazy"><figcaption><b>1. Inspiration board.</b> Brand colours and fonts, a timed shot plan, reference rows per shot, my taste-graph refs and the prompts.</figcaption></figure>
+<figure><img src="media/process/stills.jpg" alt="Generated still frames" loading="lazy"><figcaption><b>2. Stills, then motion.</b> Each shot starts as a generated still. The video model only animates a chosen start frame, which keeps it from looking AI-made.</figcaption></figure>
+<figure><img src="media/process/frame.jpg" alt="Frame of the Starforge film rendered from code" loading="lazy"><figcaption><b>3. Film in code.</b> Every frame is a function of time in an HTML page, rendered frame by frame in headless Chrome, with ElevenLabs voice and music.</figcaption></figure>
+</div>
+<p class="note">Full steps, prompts and render scripts: <a href="https://github.com/Hagetino/fmv-case-films">github.com/Hagetino/fmv-case-films</a>. The method is also packaged as a reusable skill, <a href="https://github.com/Hagetino/launch-video">launch-video</a>.</p>
 
 </section>
 """

@@ -1,0 +1,6 @@
+[Fictional sample]
+Person: Lena Marquardt (Senior CV Engineer, Halvor Automation, Munich). FMV contact: Jonas.
+2026-11-12 LinkedIn, Jonas: Hi Lena, great to meet at the robotics meetup! Would love to keep you posted on our portfolio.
+2026-11-13 LinkedIn, Lena: Thanks Jonas! Honestly good timing, our vision team is being folded into the parent company in Q1 and I'm not sure I'll stay.
+2026-11-13 LinkedIn, Lena: I'd only look at early-stage, ideally robotics, and I want to stay in Munich (kids in school here).
+2026-11-28 WhatsApp, Lena: Quick one: I have a 3-month notice period, so realistically March. Also talking to one other startup already.

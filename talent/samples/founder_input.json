@@ -1,0 +1,12 @@
+{"note":"Fictional sample",
+ "role":{"company":"Krallo Robotics","founder":"Svenja","title":"Senior Perception / CV Engineer","brief":"First perception hire. Bin picking on real factory lines, ROS2, Munich office 3 days a week."},
+ "past_ratings":[{"name":"Tobias Rehn","rating":1,"comment":"great, intro"},{"name":"Sven Ohlsen","rating":3,"comment":"too automotive, never shipped on a factory line"}],
+ "shown_last_4_weeks":["Jakob Steiner"],
+ "candidates":[
+  {"name":"Lena Marquardt","role":"Senior Computer Vision Engineer","company":"Halvor Automation","city":"Munich","skills":["6D pose estimation","bin picking","ROS2"],"availability":"in_conversation","openness":81,"signals":[{"type":"employer_trouble","date":"2026-11-13","evidence":"vision team folded into parent in Q1"},{"type":"notice_period","date":"2026-11-28","evidence":"3 months, realistically March"}],"warm_path":"Jonas"},
+  {"name":"Lars Becker","role":"Founder (wound down)","company":"Visiontrack","city":"Munich","skills":["computer vision","quality inspection","hiring"],"availability":"open","openness":74,"signals":[{"type":"said_open","date":"2026-11-22","evidence":"looking for a team to join, not founding again yet"}],"warm_path":"Clara"},
+  {"name":"Jakob Steiner","role":"Head of Robotics","company":"Alpenarm (dissolved)","city":"Zurich","skills":["ROS2","team lead"],"availability":"open","openness":70,"signals":[],"warm_path":"Jonas"},
+  {"name":"Felix Hartung","role":"Embedded Vision Engineer","company":"Sensora Systems","city":"Munich","skills":["FPGA","camera pipelines","OpenCV"],"availability":"unknown","openness":31,"signals":[{"type":"team_change","date":"2026-11-26","evidence":"title changed to advisor"}],"warm_path":"Clara"},
+  {"name":"Sven Ohlsen","role":"Staff CV Engineer","company":"Autonomous Trucks GmbH","city":"Munich","skills":["3D detection","lidar"],"availability":"not_now","openness":0,"signals":[],"warm_path":"Mira"},
+  {"name":"Wei Zhang","role":"Robot Learning Engineer","company":"Graspwise","city":"London","open_to_relocate":true,"skills":["imitation learning","computer vision"],"availability":"open","openness":66,"signals":[{"type":"said_open","date":"2026-11-28","evidence":"would move for the right robotics team"}],"warm_path":"Mira"}
+ ]}

@@ -1,0 +1,26 @@
+Hi Svenja,
+
+This week there are three new people for the Senior Perception / CV role. Nobody else cleared the bar.
+
+1. Lena Marquardt, Senior Computer Vision Engineer, Halvor Automation, Munich
+Why: She works on 6D pose estimation, bin picking and ROS2, which is your brief almost word for word. Unlike Sven Ohlsen, who you passed on, her work is in factory automation rather than automotive.
+Timing: Her vision team is being folded into the parent company in Q1 (13 Nov, 3 weeks ago). She has a 3-month notice period, so realistically she could start in March. She is in conversation elsewhere.
+Warm path: Jonas
+
+2. Lars Becker, Founder (wound down), Visiontrack, Munich
+Why: He has computer vision and quality inspection experience, and he has hired before. He would be a more hands-on founder-type hire than Tobias.
+Timing: He said on 22 Nov (2 weeks ago) that he wants to join a team and is not founding again yet.
+Warm path: Clara
+
+3. Wei Zhang, Robot Learning Engineer, Graspwise, London
+Why: She does computer vision and imitation learning on a robotics team. That is learning-based rather than classical perception, so check it against your brief.
+Timing: She said on 28 Nov (8 days ago) that she would move for the right robotics team.
+Warm path: Mira
+
+Reply per person 1 / 2 / 3.
+
+---
+Notes for the reviewer, not for sending:
+- I left out Sven Ohlsen (rated 3, and not_now) and Jakob Steiner (shown in the last 4 weeks).
+- I also left out Felix Hartung. His openness score is 31, and his skills (FPGA, camera pipelines) don't match the bin picking or ROS2 brief.
+- The input has no profile detail on Lars's or Wei's factory-line experience, so I didn't claim any.
