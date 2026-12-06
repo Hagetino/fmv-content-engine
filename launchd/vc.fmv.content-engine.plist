@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Weekly run, Monday 07:00: research -> ideate -> draft -> check -> review queue.
+     Install: cp to ~/Library/LaunchAgents && launchctl load ~/Library/LaunchAgents/vc.fmv.content-engine.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>vc.fmv.content-engine</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/python3</string>
+    <string>/Users/hagetinomac/Documents/AI-HQ/fmv-content-engine/engine.py</string>
+    <string>run</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/Users/hagetinomac/.local/bin:/opt/homebrew/bin:/usr/bin:/bin</string></dict>
+  <key>StartCalendarInterval</key>
+  <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>7</integer><key>Minute</key><integer>0</integer></dict>
+  <key>StandardOutPath</key><string>/Users/hagetinomac/Documents/AI-HQ/fmv-content-engine/data/launchd.log</string>
+  <key>StandardErrorPath</key><string>/Users/hagetinomac/Documents/AI-HQ/fmv-content-engine/data/launchd.log</string>
+</dict>
+</plist>

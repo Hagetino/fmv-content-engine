@@ -1,0 +1,12 @@
+{
+  "rss": [
+    {"name": "arXiv applied physics", "url": "https://rss.arxiv.org/rss/physics.app-ph", "pillar_hint": 1},
+    {"name": "arXiv quantum physics", "url": "https://rss.arxiv.org/rss/quant-ph", "pillar_hint": 1},
+    {"name": "Sifted", "url": "https://sifted.eu/feed", "pillar_hint": 2},
+    {"name": "Google News: AI data center power", "url": "https://news.google.com/rss/search?q=AI+data+center+power+800V&hl=en-US&gl=US&ceid=US:en", "pillar_hint": 1},
+    {"name": "Google News: European deep tech funding", "url": "https://news.google.com/rss/search?q=European+deep+tech+pre-seed+hardware+funding&hl=en-US&gl=US&ceid=US:en", "pillar_hint": 2},
+    {"name": "Google News: geothermal drilling", "url": "https://news.google.com/rss/search?q=geothermal+drilling+startup&hl=en-US&gl=US&ceid=US:en", "pillar_hint": 1},
+    {"name": "Google News: FMV portfolio", "url": "https://news.google.com/rss/search?q=%22First+Momentum+Ventures%22&hl=en-US&gl=US&ceid=US:en", "pillar_hint": 3}
+  ],
+  "max_items_per_feed": 8
+}
